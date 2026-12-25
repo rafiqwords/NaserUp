@@ -37,7 +37,6 @@ header button{background:#ffffff26;padding:6px 14px;font-size:14px}
 .day{align-self:center;font-size:12px;color:var(--soft);background:var(--card);padding:2px 12px;border-radius:20px;margin:10px 0}
 .msg{max-width:80%;align-self:flex-end;background:var(--card);padding:7px 14px 5px;border-radius:20px;border-bottom-left-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 2px #0b2f8f1f}
 .msg.me{align-self:flex-start;background:var(--mine);color:var(--mineink);border-radius:20px;border-bottom-right-radius:5px}
-.who{display:block;font-size:13px;font-weight:800;color:#3f74f0}
 .time{display:block;font-size:11px;opacity:.65;text-align:left}
 .empty{margin:auto;text-align:center;color:var(--soft)}
 #send{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
@@ -95,7 +94,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = initializeFirestore(app, {localCache: persistentLocalCache()});
 const $ = id => document.getElementById(id);
-let me, names = {}, stop, timer;
+let me, names = {}, stop, timer, opened;
 
 const toast = msg => {
   $("toast").textContent = msg; $("toast").hidden = false;
@@ -136,10 +135,11 @@ function start(data){
     const ids = snap.docs.map(d => d.id);
     for (const id of ids) names[id] = (await getDoc(doc(db,"users",id))).data().name;
     const old = $("room").value;
-    $("room").replaceChildren(new Option("المجموعة","group"),
-      ...ids.map(id => new Option(names[id], [me,id].sort().join("_"))));
-    $("room").value = old || "group";
-    if (!old) openRoom();
+    const rooms = ids.map(id => [names[id], [me,id].sort().join("_")]);
+    $("room").replaceChildren(...rooms.map(([n,v]) => new Option(n,v)));
+    if (!rooms.length) $("room").add(new Option("ما في جهات اتصال",""));
+    $("room").value = rooms.some(([,v]) => v === old) ? old : (rooms[0]?.[1] ?? "");
+    if ($("room").value !== opened) openRoom();
   });
 }
 
@@ -164,6 +164,8 @@ const el = (tag, cls, text) => {
 function openRoom(){
   stop?.();
   $("list").textContent = "";
+  opened = $("room").value;
+  if (!opened) return $("list").replaceChildren(el("p","empty","اضغط «إضافة رقم» عشان تبدأ محادثة"));
   stop = onSnapshot(query(messages(), orderBy("at"), limitToLast(100)), snap => {
     let last = "";
     const items = [];
@@ -172,7 +174,6 @@ function openRoom(){
       const day = date.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
       if (day !== last) items.push(el("div","day",last = day));
       const box = el("div", "msg" + (mine ? " me" : ""), "");
-      if (!mine && $("room").value === "group") box.append(el("span","who",names[m.uid] || "عضو"));
       const time = date.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
       box.append(m.text, el("span","time", time + (d.metadata.hasPendingWrites ? " (جاري الإرسال)" : "")));
       items.push(box);
@@ -188,6 +189,7 @@ $("send").onsubmit = e => {
   e.preventDefault();
   const text = $("text").value.trim();
   if (!text) return;
+  if (!$("room").value) return toast("أضف رقم أول");
   $("text").value = "";
   addDoc(messages(), {uid: me, text, at: serverTimestamp()}).catch(() => toast("الرسالة ما اترسلت"));
 };
