@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f9d58">
+<meta name="theme-color" content="#1f59eb">
 <title>NaserUp</title>
 <link rel="manifest" href="manifest.json?v=2">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#0f9d58;--deep:#075e36;--bg:#e9effc;--card:#fff;--ink:#0f1b3d;--soft:#66728f;--mine:#0f9d58;--mineink:#fff;--line:#d5ddf0;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0a1022;--card:#161f3a;--ink:#edf1ff;--soft:#98a4c6;--mine:#128a50;--line:#2a355a;color-scheme:dark}}
+:root{--blue:#1f59eb;--deep:#0b2f8f;--bg:#e9effc;--card:#fff;--ink:#0f1b3d;--soft:#66728f;--mine:#1f59eb;--mineink:#fff;--line:#d5ddf0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1022;--card:#161f3a;--ink:#edf1ff;--soft:#98a4c6;--mine:#2a62ee;--line:#2a355a;color-scheme:dark}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font:16px/1.6 Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
@@ -51,6 +51,14 @@ dialog form{display:grid;gap:12px}
 #update span{flex:1;font-weight:800}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 @media(prefers-reduced-motion:reduce){#update{animation:none}}
+.av{width:48px;height:48px;flex:none;border-radius:50%;background:#6d8fe8 center/cover;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;padding:0}
+header .av{width:42px;height:42px;border:2px solid #fff8}
+header button.back{font-size:28px;padding:0 10px;line-height:1.4}
+.row{display:flex;gap:12px;align-items:center;width:100%;padding:12px;text-align:right;background:var(--card);color:var(--ink);border-radius:18px}
+.row b{display:block}.row small{color:var(--soft);font-weight:400}
+#people{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+#add{margin:10px 16px calc(14px + env(safe-area-inset-bottom));padding:14px}
+#bigav{width:120px;height:120px;font-size:48px;margin:auto;cursor:pointer}
 </style>
 </head>
 <body>
@@ -62,17 +70,28 @@ dialog form{display:grid;gap:12px}
     <p id="err" role="alert"></p>
   </div>
 </form>
+<div id="home" class="app" hidden>
+  <header><div class="bar"><h1>NaserUp</h1><button id="num" type="button"></button><button id="me" class="av" type="button" aria-label="ملفي الشخصي"></button></div></header>
+  <div id="people"></div>
+  <button id="add" type="button">إضافة رقم</button>
+</div>
 <div id="chat" class="app" hidden>
-  <header>
-    <div class="bar"><h1>NaserUp</h1><button id="num" type="button" title="نسخ رقمك"></button><button id="add" type="button">إضافة رقم</button></div>
-    <select id="room" aria-label="المحادثة"></select>
-  </header>
+  <header><div class="bar"><button id="back" class="back" type="button" aria-label="رجوع">›</button><div id="peerav" class="av"></div><h1 id="peer" dir="auto"></h1></div></header>
   <div id="list" aria-live="polite"></div>
   <form id="send">
     <input id="text" placeholder="اكتب رسالة" maxlength="2000" autocomplete="off">
     <button aria-label="إرسال"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 2 11l7 3 2 7z"/></svg></button>
   </form>
 </div>
+<dialog id="profile">
+  <form method="dialog">
+    <label><div id="bigav" class="av"></div><input id="file" type="file" accept="image/*" hidden></label>
+    <small style="text-align:center">اضغط على الدائرة لاختيار صورة</small>
+    <input id="myname" maxlength="30" required aria-label="اسمك">
+    <button value="save">حفظ</button>
+    <button value="no" class="ghost" formnovalidate>إلغاء</button>
+  </form>
+</dialog>
 <dialog id="dlg">
   <form method="dialog" id="addForm">
     <strong>إضافة شخص برقمه</strong>
@@ -100,7 +119,7 @@ checkUpdate();
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,collection,doc,getDoc,addDoc,setDoc,runTransaction,query,orderBy,limitToLast,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,collection,doc,getDoc,addDoc,setDoc,runTransaction,query,orderBy,limitToLast,onSnapshot,serverTimestamp,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBivI1vufXt34Ddn1RMt_ZCdZhyF-D_vUM",
@@ -113,7 +132,8 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = initializeFirestore(app, {localCache: persistentLocalCache()});
 const $ = id => document.getElementById(id);
-let me, names = {}, stop, timer, opened;
+let me, mine, room = "", stop, timer, ids = [], photo;
+const users = {}, watched = new Set();
 
 const toast = msg => {
   $("toast").textContent = msg; $("toast").hidden = false;
@@ -145,22 +165,63 @@ $("login").onsubmit = async e => {
   $("join").disabled = false;
 };
 
+const avatar = (n, u = {}) => {
+  n.style.backgroundImage = u.photo?.startsWith("data:image/") ? `url("${u.photo}")` : "";
+  n.textContent = n.style.backgroundImage ? "" : (u.name || "؟")[0];
+};
+const show = id => ["login","home","chat"].forEach(v => $(v).hidden = v !== id);
+
+function draw(){
+  avatar($("me"), mine);
+  const rows = ids.filter(id => users[id]).map(id => {
+    const row = el("button","row",""), av = el("span","av",""), info = el("span","","");
+    avatar(av, users[id]);
+    info.append(el("b","",users[id].name), el("small","",users[id].num));
+    row.type = "button"; row.append(av, info);
+    row.onclick = () => openRoom(id);
+    return row;
+  });
+  $("people").replaceChildren(...(rows.length ? rows : [el("p","empty","اضغط «إضافة رقم» عشان تبدأ محادثة")]));
+}
+
 function start(data){
-  $("login").hidden = true; $("chat").hidden = false;
-  names[me] = data.name;
+  mine = data; show("home");
   $("num").textContent = "رقمك " + data.num;
   $("num").onclick = () => navigator.clipboard?.writeText(data.num).then(() => toast("نسخنا رقمك")).catch(() => toast("ما قدرنا ننسخ الرقم"));
-  onSnapshot(collection(db,"users",me,"contacts"), async snap => {
-    const ids = snap.docs.map(d => d.id);
-    for (const id of ids) names[id] = (await getDoc(doc(db,"users",id))).data().name;
-    const old = $("room").value;
-    const rooms = ids.map(id => [names[id], [me,id].sort().join("_")]);
-    $("room").replaceChildren(...rooms.map(([n,v]) => new Option(n,v)));
-    if (!rooms.length) $("room").add(new Option("ما في جهات اتصال",""));
-    $("room").value = rooms.some(([,v]) => v === old) ? old : (rooms[0]?.[1] ?? "");
-    if ($("room").value !== opened) openRoom();
+  draw();
+  onSnapshot(collection(db,"users",me,"contacts"), snap => {
+    ids = snap.docs.map(d => d.id);
+    for (const id of ids) if (!watched.has(id)) {
+      watched.add(id);
+      onSnapshot(doc(db,"users",id), d => { users[id] = d.data(); draw(); });
+    }
+    draw();
   });
 }
+
+$("me").onclick = () => {
+  photo = mine.photo; $("myname").value = mine.name; $("file").value = "";
+  avatar($("bigav"), mine); $("profile").returnValue = ""; $("profile").showModal();
+};
+$("file").onchange = async () => {
+  try {
+    const img = await createImageBitmap($("file").files[0]), side = Math.min(img.width, img.height);
+    const c = document.createElement("canvas"); c.width = c.height = 192;
+    c.getContext("2d").drawImage(img, (img.width-side)/2, (img.height-side)/2, side, side, 0, 0, 192, 192);
+    photo = c.toDataURL("image/jpeg", .8);
+    avatar($("bigav"), {photo});
+  } catch { toast("ما قدرنا نفتح الصورة"); }
+};
+$("profile").onclose = async () => {
+  const name = $("myname").value.trim();
+  if ($("profile").returnValue !== "save" || !name) return;
+  const change = photo ? {name, photo} : {name};
+  try {
+    const saving = updateDoc(doc(db,"users",me), change);
+    mine = {...mine, ...change}; draw();
+    await saving; toast("تم الحفظ");
+  } catch { toast("ما اتحفظ. راجع قواعد Firestore"); }
+};
 
 $("add").onclick = () => { $("friend").value = ""; $("dlg").returnValue = ""; $("dlg").showModal(); };
 $("dlg").onclose = async () => {
@@ -175,16 +236,17 @@ $("dlg").onclose = async () => {
   } catch { toast("ما لقينا الرقم دا، أو هو مضاف من قبل"); }
 };
 
-const messages = () => collection(db,"rooms",$("room").value,"messages");
+const messages = () => collection(db,"rooms",room,"messages");
 const el = (tag, cls, text) => {
   const n = document.createElement(tag); n.className = cls; n.textContent = text; return n;
 };
 
-function openRoom(){
+function openRoom(id){
   stop?.();
-  $("list").textContent = "";
-  opened = $("room").value;
-  if (!opened) return $("list").replaceChildren(el("p","empty","اضغط «إضافة رقم» عشان تبدأ محادثة"));
+  room = [me,id].sort().join("_");
+  avatar($("peerav"), users[id]); $("peer").textContent = users[id].name;
+  $("list").textContent = ""; $("text").value = "";
+  history.pushState(null, "", "#chat"); show("chat");
   stop = onSnapshot(query(messages(), orderBy("at"), limitToLast(100)), snap => {
     let last = "";
     const items = [];
@@ -202,13 +264,14 @@ function openRoom(){
     $("list").scrollTop = $("list").scrollHeight;
   });
 }
-$("room").onchange = openRoom;
+$("back").onclick = () => history.back();
+addEventListener("popstate", () => { stop?.(); room = ""; show("home"); });
 
 $("send").onsubmit = e => {
   e.preventDefault();
   const text = $("text").value.trim();
   if (!text) return;
-  if (!$("room").value) return toast("أضف رقم أول");
+  if (!room) return;
   $("text").value = "";
   addDoc(messages(), {uid: me, text, at: serverTimestamp()}).catch(() => toast("الرسالة ما اترسلت"));
 };
