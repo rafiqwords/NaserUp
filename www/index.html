@@ -9,45 +9,81 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f4;--card:#fff;--ink:#12262b;--brand:#14505c;--mine:#ffd978;--line:#ccdadd;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1c20;--card:#182b30;--ink:#e8f1f2;--brand:#1d6573;--mine:#6b5314;--line:#2c454c;color-scheme:dark}}
-*{box-sizing:border-box;margin:0}
+:root{--blue:#1f59eb;--deep:#0b2f8f;--bg:#e9effc;--card:#fff;--ink:#0f1b3d;--soft:#66728f;--mine:#1f59eb;--mineink:#fff;--line:#d5ddf0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1022;--card:#161f3a;--ink:#edf1ff;--soft:#98a4c6;--mine:#2a62ee;--line:#2a355a;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font:16px/1.6 Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+body{font:16px/1.6 Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
 [hidden]{display:none!important}
-.app{height:100dvh;display:flex;flex-direction:column;max-width:640px;margin:auto}
-header{background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;gap:10px;align-items:center}
-h1{font-size:22px;flex:1;direction:ltr;text-align:right}
-input,select,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{background:var(--brand);color:#fff;border:0}
-#login{margin:auto;width:min(90%,340px);display:grid;gap:12px;text-align:center}
-#list{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{background:var(--card);padding:6px 12px;border-radius:14px;max-width:82%;align-self:flex-end;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.me{background:var(--mine);align-self:flex-start}
-.msg small{display:block;opacity:.65;font-size:12px}
-footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
-footer input{flex:1;min-width:0}
+input,select,button{font:inherit;color:inherit;border:0}
+button{cursor:pointer;background:var(--blue);color:#fff;font-weight:600;border-radius:14px;padding:11px 18px}
+button:disabled{opacity:.6}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;min-width:0}
+:focus-visible{outline:3px solid #7ea2ff;outline-offset:2px}
+.app{height:100vh;height:100dvh;max-width:640px;margin:auto;display:flex;flex-direction:column}
+#login{justify-content:flex-end;background:linear-gradient(160deg,var(--blue),var(--deep))}
+.hero{flex:1;display:grid;place-content:center;text-align:center;color:#fff;padding:24px}
+.hero h1{font-size:56px;font-weight:800;direction:ltr}
+.panel{background:var(--card);border-radius:32px 32px 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom));display:grid;gap:12px}
+#err{color:#d93a3a;text-align:center;min-height:1.6em}
+header{background:var(--blue);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:grid;gap:10px}
+.bar{display:flex;align-items:center;gap:10px}
+header h1{font-size:24px;font-weight:800;flex:1;direction:ltr;text-align:right}
+header button{background:#ffffff26;padding:6px 14px;font-size:14px}
+#room{width:100%;color:var(--ink);font-weight:600}
+#list{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.day{align-self:center;font-size:12px;color:var(--soft);background:var(--card);padding:2px 12px;border-radius:20px;margin:10px 0}
+.msg{max-width:80%;align-self:flex-end;background:var(--card);padding:7px 14px 5px;border-radius:20px;border-bottom-left-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 2px #0b2f8f1f}
+.msg.me{align-self:flex-start;background:var(--mine);color:var(--mineink);border-radius:20px;border-bottom-right-radius:5px}
+.who{display:block;font-size:13px;font-weight:800;color:#3f74f0}
+.time{display:block;font-size:11px;opacity:.65;text-align:left}
+.empty{margin:auto;text-align:center;color:var(--soft)}
+#send{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+#text{flex:1;border-radius:28px}
+#send button{width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center}
+dialog{margin:auto;border:0;border-radius:22px;padding:22px;width:min(90%,340px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{display:grid;gap:12px}
+.ghost{background:transparent;color:var(--soft)}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;margin:auto;width:fit-content;background:#0f1b3d;color:#fff;padding:8px 18px;border-radius:14px}
 </style>
 </head>
 <body>
-<form id="login" class="app" style="height:auto;margin-top:25vh">
-  <h2>NaserUp</h2>
-  <input id="name" placeholder="اسمك" required maxlength="30">
-  <button>احصل على رقمك</button>
-  <p id="err" role="alert"></p>
+<form id="login" class="app">
+  <div class="hero"><h1>NaserUp</h1><p>تواصل مع أقرب الناس ليك</p></div>
+  <div class="panel">
+    <input id="name" placeholder="اكتب اسمك" required maxlength="30" aria-label="اسمك">
+    <button id="join">احصل على رقمك</button>
+    <p id="err" role="alert"></p>
+  </div>
 </form>
 <div id="chat" class="app" hidden>
-  <header><h1>NaserUp</h1><select id="room" aria-label="المحادثة"></select><span id="num"></span><button id="add">إضافة رقم</button></header>
+  <header>
+    <div class="bar"><h1>NaserUp</h1><button id="num" type="button" title="نسخ رقمك"></button><button id="add" type="button">إضافة رقم</button></div>
+    <select id="room" aria-label="المحادثة"></select>
+  </header>
   <div id="list" aria-live="polite"></div>
-  <form id="send"><footer><input id="text" placeholder="اكتب رسالة" maxlength="2000" autocomplete="off"><button>إرسال</button></footer></form>
+  <form id="send">
+    <input id="text" placeholder="اكتب رسالة" maxlength="2000" autocomplete="off">
+    <button aria-label="إرسال"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 2 11l7 3 2 7z"/></svg></button>
+  </form>
 </div>
+<dialog id="dlg">
+  <form method="dialog" id="addForm">
+    <strong>إضافة شخص برقمه</strong>
+    <input id="friend" inputmode="numeric" maxlength="6" placeholder="رقم من 6 خانات" required>
+    <button value="ok">إضافة</button>
+    <button value="no" class="ghost" formnovalidate>إلغاء</button>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {initializeFirestore,persistentLocalCache,collection,doc,getDoc,addDoc,setDoc,runTransaction,query,orderBy,limitToLast,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// الصق إعدادات مشروعك هنا
 const firebaseConfig = {
   apiKey: "AIzaSyBivI1vufXt34Ddn1RMt_ZCdZhyF-D_vUM",
   authDomain: "naserup.firebaseapp.com",
@@ -59,9 +95,13 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = initializeFirestore(app, {localCache: persistentLocalCache()});
 const $ = id => document.getElementById(id);
-let me, names = {}, stop;
+let me, names = {}, stop, timer;
 
-let uidWaiting;
+const toast = msg => {
+  $("toast").textContent = msg; $("toast").hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => $("toast").hidden = true, 3000);
+};
+
 onAuthStateChanged(auth, async user => {
   if (!user) return signInAnonymously(auth).catch(() => $("err").textContent = "ما في اتصال. راجع النت وافتح التطبيق تاني.");
   me = user.uid;
@@ -71,9 +111,9 @@ onAuthStateChanged(auth, async user => {
 
 $("login").onsubmit = async e => {
   e.preventDefault(); $("err").textContent = "";
-  if (!me) return;
   const name = $("name").value.trim();
-  if (!name) return;
+  if (!me || !name) return;
+  $("join").disabled = true;
   const num = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
   try {
     await runTransaction(db, async t => {
@@ -84,12 +124,14 @@ $("login").onsubmit = async e => {
     });
     start({num, name});
   } catch { $("err").textContent = "ما قدرنا نديك رقم. جرب تاني، أو ممكن العشرة اكتملوا."; }
+  $("join").disabled = false;
 };
 
 function start(data){
   $("login").hidden = true; $("chat").hidden = false;
   names[me] = data.name;
   $("num").textContent = "رقمك " + data.num;
+  $("num").onclick = () => navigator.clipboard?.writeText(data.num).then(() => toast("نسخنا رقمك")).catch(() => toast("ما قدرنا ننسخ الرقم"));
   onSnapshot(collection(db,"users",me,"contacts"), async snap => {
     const ids = snap.docs.map(d => d.id);
     for (const id of ids) names[id] = (await getDoc(doc(db,"users",id))).data().name;
@@ -101,31 +143,42 @@ function start(data){
   });
 }
 
-$("add").onclick = async () => {
-  const num = prompt("اكتب رقم الشخص")?.trim();
-  if (!num) return;
+$("add").onclick = () => { $("friend").value = ""; $("dlg").returnValue = ""; $("dlg").showModal(); };
+$("dlg").onclose = async () => {
+  if ($("dlg").returnValue !== "ok") return;
+  const num = $("friend").value.trim();
   try {
     const id = (await getDoc(doc(db,"numbers",num))).data().uid;
-    if (id === me) return alert("دا رقمك إنت");
+    if (id === me) return toast("دا رقمك إنت");
     await setDoc(doc(db,"users",me,"contacts",id), {});
     await setDoc(doc(db,"users",id,"contacts",me), {});
-  } catch { alert("ما لقينا الرقم دا، أو هو مضاف من قبل"); }
+    toast("تمت الإضافة");
+  } catch { toast("ما لقينا الرقم دا، أو هو مضاف من قبل"); }
 };
 
 const messages = () => collection(db,"rooms",$("room").value,"messages");
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag); n.className = cls; n.textContent = text; return n;
+};
 
 function openRoom(){
   stop?.();
   $("list").textContent = "";
   stop = onSnapshot(query(messages(), orderBy("at"), limitToLast(100)), snap => {
-    $("list").replaceChildren(...snap.docs.map(d => {
-      const m = d.data({serverTimestamps:"estimate"});
-      const box = document.createElement("div"), info = document.createElement("small");
-      box.className = "msg" + (m.uid === me ? " me" : "");
-      info.textContent = (names[m.uid] || "عضو") + "، " + m.at.toDate().toLocaleTimeString("ar",{hour:"numeric",minute:"2-digit"}) + (d.metadata.hasPendingWrites ? " (جاري الإرسال)" : "");
-      box.append(info, m.text);
-      return box;
-    }));
+    let last = "";
+    const items = [];
+    for (const d of snap.docs) {
+      const m = d.data({serverTimestamps:"estimate"}), date = m.at.toDate(), mine = m.uid === me;
+      const day = date.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});
+      if (day !== last) items.push(el("div","day",last = day));
+      const box = el("div", "msg" + (mine ? " me" : ""), "");
+      if (!mine && $("room").value === "group") box.append(el("span","who",names[m.uid] || "عضو"));
+      const time = date.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
+      box.append(m.text, el("span","time", time + (d.metadata.hasPendingWrites ? " (جاري الإرسال)" : "")));
+      items.push(box);
+    }
+    if (!items.length) items.push(el("p","empty","ما في رسائل لسه. ابدأ بالسلام 👋"));
+    $("list").replaceChildren(...items);
     $("list").scrollTop = $("list").scrollHeight;
   });
 }
@@ -136,7 +189,7 @@ $("send").onsubmit = e => {
   const text = $("text").value.trim();
   if (!text) return;
   $("text").value = "";
-  addDoc(messages(), {uid: me, text, at: serverTimestamp()}).catch(() => alert("الرسالة ما اترسلت"));
+  addDoc(messages(), {uid: me, text, at: serverTimestamp()}).catch(() => toast("الرسالة ما اترسلت"));
 };
 </script>
 </body>
