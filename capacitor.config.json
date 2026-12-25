@@ -1,0 +1,12 @@
+{
+  "appId": "app.web.naserup",
+  "appName": "NaserUp",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#1f59eb",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "backgroundColor": "#1f59eb"
+  }
+}
