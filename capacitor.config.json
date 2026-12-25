@@ -4,6 +4,10 @@
   "webDir": "www",
   "bundledWebRuntime": false,
   "backgroundColor": "#1f59eb",
+  "server": {
+    "url": "https://naserup.web.app",
+    "cleartext": false
+  },
   "android": {
     "allowMixedContent": false,
     "captureInput": true,
