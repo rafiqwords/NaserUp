@@ -47,6 +47,10 @@ dialog::backdrop{background:#0008}
 dialog form{display:grid;gap:12px}
 .ghost{background:transparent;color:var(--soft)}
 #toast{position:fixed;left:16px;right:16px;bottom:90px;margin:auto;width:fit-content;background:#0f1b3d;color:#fff;padding:8px 18px;border-radius:14px}
+#update{position:fixed;z-index:9;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:420px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 10px;padding-right:18px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px #0004;animation:up .35s ease-out}
+#update span{flex:1;font-weight:800}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#update{animation:none}}
 </style>
 </head>
 <body>
@@ -78,6 +82,21 @@ dialog form{display:grid;gap:12px}
   </form>
 </dialog>
 <div id="toast" role="status" hidden></div>
+<div id="update" role="status" hidden><span>في تحديث جديد ✨</span><button type="button" id="doUpdate">حدّث الآن</button></div>
+<script>
+const banner = document.getElementById("update");
+async function checkUpdate(){
+  try {
+    const r = await fetch(location.pathname + "?check=" + Date.now(), {method:"HEAD", cache:"no-store"});
+    const latest = Date.parse(r.headers.get("last-modified"));
+    if (latest > Date.parse(document.lastModified) + 2000) banner.hidden = false;
+  } catch {}
+}
+document.getElementById("doUpdate").onclick = () => location.replace(location.pathname + "?t=" + Date.now());
+document.addEventListener("visibilitychange", () => document.hidden || checkUpdate());
+setInterval(checkUpdate, 60000);
+checkUpdate();
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
