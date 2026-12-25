@@ -24,6 +24,7 @@ input,select{background:var(--card);border:1px solid var(--line);border-radius:1
 :focus-visible{outline:3px solid #7ea2ff;outline-offset:2px}
 .app{height:100vh;height:100dvh;max-width:640px;margin:auto;display:flex;flex-direction:column}
 #login{justify-content:flex-end;background:linear-gradient(160deg,var(--blue),var(--deep))}
+#splash{background:linear-gradient(160deg,var(--blue),var(--deep))}
 .hero{flex:1;display:grid;place-content:center;text-align:center;color:#fff;padding:24px}
 .hero h1{font-size:56px;font-weight:800;direction:ltr}
 .panel{background:var(--card);border-radius:32px 32px 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom));display:grid;gap:12px}
@@ -62,7 +63,11 @@ header button.back{font-size:28px;padding:0 10px;line-height:1.4}
 </style>
 </head>
 <body>
-<form id="login" class="app">
+<!-- شاشة ترحيب مؤقتة تظهر أثناء استعادة الحساب -->
+<div id="splash" class="app">
+  <div class="hero"><h1>NaserUp</h1><p>تواصل مع أقرب الناس ليك</p></div>
+</div>
+<form id="login" class="app" hidden>
   <div class="hero"><h1>NaserUp</h1><p>تواصل مع أقرب الناس ليك</p></div>
   <div class="panel">
     <input id="name" placeholder="اكتب اسمك" required maxlength="30" aria-label="اسمك">
@@ -141,10 +146,29 @@ const toast = msg => {
 };
 
 onAuthStateChanged(auth, async user => {
-  if (!user) return signInAnonymously(auth).catch(() => $("err").textContent = "ما في اتصال. راجع النت وافتح التطبيق تاني.");
+  if (!user) {
+    try {
+      await signInAnonymously(auth);
+    } catch {
+      toast("ما في اتصال. راجع النت وافتح التطبيق تاني.");
+    }
+    return;
+  }
+
   me = user.uid;
-  const snap = await getDoc(doc(db,"users",me)).catch(() => null);
-  if (snap?.exists()) start(snap.data());
+  try {
+    const snap = await getDoc(doc(db,"users",me));
+    if (snap.exists()) {
+      // الحساب المسجل: إخفاء شاشة الترحيب والانتقال للرئيسية بعد انتهاء فحص الحساب.
+      start(snap.data());
+    } else {
+      // الحساب الجديد: إخفاء الترحيب المؤقت وإظهار نموذج التسجيل.
+      show("login");
+    }
+  } catch {
+    // عند فشل الاتصال نُبقي شاشة الترحيب بدلاً من إظهار نموذج تسجيل خاطئ.
+    toast("تعذر تحميل حسابك. تأكد من اتصال الإنترنت وحاول مرة أخرى.");
+  }
 });
 
 $("login").onsubmit = async e => {
@@ -169,7 +193,10 @@ const avatar = (n, u = {}) => {
   n.style.backgroundImage = u.photo?.startsWith("data:image/") ? `url("${u.photo}")` : "";
   n.textContent = n.style.backgroundImage ? "" : (u.name || "؟")[0];
 };
-const show = id => ["login","home","chat"].forEach(v => $(v).hidden = v !== id);
+const show = id => {
+  $("splash").hidden = true;
+  ["login","home","chat"].forEach(v => $(v).hidden = v !== id);
+};
 
 function draw(){
   avatar($("me"), mine);
