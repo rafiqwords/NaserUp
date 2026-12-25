@@ -5,7 +5,7 @@
   "bundledWebRuntime": false,
   "backgroundColor": "#1f59eb",
   "server": {
-    "url": "https://naserup.web.app",
+    "url": "https://rafiqwords.github.io/NaserUp/www/",
     "cleartext": false
   },
   "android": {
