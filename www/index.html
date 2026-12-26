@@ -1,4 +1,4 @@
-<html
+```html
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1263,6 +1263,121 @@ dialog strong{font-size:17px;text-align:center}
 }
 .peer-dlg-done:active{opacity:.9}
 
+
+/* ===== زر وإشعارات الرسائل الفورية ===== */
+.notif-btn{
+  width:38px;
+  height:38px;
+  flex:none;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:rgba(255,255,255,.88);
+  background:rgba(255,255,255,.14);
+  transition:background .15s ease,transform .12s ease,color .15s ease;
+}
+.notif-btn:active{transform:scale(.92);background:rgba(255,255,255,.26)}
+.notif-btn.is-on{
+  color:#86efac;
+  background:rgba(34,197,94,.22);
+  box-shadow:0 0 0 1px rgba(134,239,172,.35);
+}
+.notif-btn.is-muted{opacity:.58}
+.notif-btn svg{width:19px;height:19px}
+
+.inapp-notif{
+  position:fixed;
+  top:calc(env(safe-area-inset-top,0px) + 12px);
+  left:12px;
+  right:12px;
+  z-index:9998;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:11px 14px;
+  border-radius:18px;
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--line);
+  box-shadow:0 16px 38px rgba(4,13,43,.28);
+  cursor:pointer;
+  text-align:right;
+  animation:notifSlide .28s cubic-bezier(.22,1.15,.36,1);
+}
+@keyframes notifSlide{
+  0%{transform:translateY(-130%);opacity:0}
+  100%{transform:translateY(0);opacity:1}
+}
+.inapp-notif .av{width:40px;height:40px;font-size:15px;flex:none}
+.inapp-notif-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.inapp-notif-body b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inapp-notif-body span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* ===== تحديد المحادثات المتعددة من الخارج (Home Multi-Select) ===== */
+.row.is-selected{
+  background:var(--sel-bg)!important;
+  border-color:rgba(31,89,235,.48)!important;
+  box-shadow:0 0 0 1px rgba(31,89,235,.22),var(--shadow);
+}
+.row.pressing{
+  transform:scale(.975);
+  background:var(--card-2);
+}
+.row-check{
+  position:absolute;
+  inset:auto auto -2px -2px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:var(--blue);
+  color:#fff;
+  border:2.5px solid var(--card);
+  display:grid;
+  place-items:center;
+  z-index:3;
+  box-shadow:0 2px 6px rgba(31,89,235,.4);
+  animation:badgePop .18s cubic-bezier(.22,1.3,.36,1);
+}
+.row-check svg{width:11px;height:11px}
+.row-badges{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.row-ico{
+  width:14px;
+  height:14px;
+  color:var(--soft);
+  opacity:.82;
+  flex:none;
+}
+.row-ico.is-pin{color:var(--blue);opacity:.95}
+.home-sel-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  width:100%;
+}
+.home-sel-right{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.home-sel-actions{
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+.home-sel-actions .icon-btn{
+  width:36px;
+  height:36px;
+}
+.home-sel-actions .icon-btn svg{width:19px;height:19px}
+.home-sel-actions .icon-btn.danger{color:#fecaca}
+
 </style>
 </head>
 <body>
@@ -1352,13 +1467,42 @@ dialog strong{font-size:17px;text-align:center}
 <!-- الصفحة الرئيسية -->
 <div id="home" class="app" hidden>
   <header class="topbar">
-    <div class="bar">
+    <div id="homeBar" class="bar">
       <h1 class="brand-name">NaserUp</h1>
       <button id="num" class="num-chip" type="button" title="اضغط لنسخ رقمك">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         <span id="numTxt"></span>
       </button>
+      <button id="notifBtn" class="notif-btn" type="button" aria-label="إشعارات الرسائل" title="تفعيل إشعارات الرسائل">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
       <button id="me" class="av" type="button" aria-label="ملفي الشخصي"></button>
+    </div>
+    <!-- شريط تحديد المحادثات المتعدد -->
+    <div id="homeSelBar" class="bar home-sel-bar" hidden>
+      <div class="home-sel-right">
+        <button id="hsClose" class="icon-btn" type="button" aria-label="إلغاء التحديد">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <span id="hsCount" class="sel-count">0</span>
+      </div>
+      <div class="home-sel-actions">
+        <button id="hsAll" class="icon-btn" type="button" aria-label="تحديد الكل" title="تحديد الكل">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </button>
+        <button id="hsPin" class="icon-btn" type="button" aria-label="تثبيت" title="تثبيت / إلغاء التثبيت">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+        <button id="hsMute" class="icon-btn" type="button" aria-label="كتم الإشعارات" title="كتم / تشغيل الإشعارات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+        <button id="hsRead" class="icon-btn" type="button" aria-label="تحديد كمقروءة" title="تحديد كمقروءة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4.5 4.5L16.5 7.5M8.5 13l4.5 4.5L23 7.5"/></svg>
+        </button>
+        <button id="hsDel" class="icon-btn danger" type="button" aria-label="حذف المحادثة" title="حذف المحادثات المحددة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
     </div>
   </header>
   <div id="people"></div>
@@ -1435,7 +1579,7 @@ dialog strong{font-size:17px;text-align:center}
         <button id="emojiBtn" type="button" aria-label="الإيموجيات">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
         </button>
-        <input id="text" placeholder="اكتب رسالة..." maxlength="2000" autocomplete="off">
+        <input id="text" placeholder="اكتب رسالة..." maxlength="2000" autocomplete="off" enterkeyhint="send">
       </div>
       <button id="sendBtn" type="submit" aria-label="إرسال">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6a1 1 0 0 0-1-.2L2.8 10.6a1 1 0 0 0 .1 1.9l6.8 2.4 2.4 6.8a1 1 0 0 0 .9.7h.1a1 1 0 0 0 .9-.6l7.2-17.6a1 1 0 0 0-.2-1Z"/></svg>
@@ -1916,20 +2060,35 @@ const show = id => {
 /* ===== الصفحة الرئيسية ===== */
 function draw(){
   avatar($("me"), mine);
-  const sortedIds = ids.filter(id => users[id]).sort((a, b) => (lastMsgs[b]?.ms || 0) - (lastMsgs[a]?.ms || 0));
+  const validIds = ids.filter(id => users[id] && !hiddenChats.has(id));
+  const sortedIds = validIds.sort((a, b) => {
+    const ap = pinnedChats.has(a) ? 1 : 0;
+    const bp = pinnedChats.has(b) ? 1 : 0;
+    if (ap !== bp) return bp - ap;
+    return (lastMsgs[b]?.ms || 0) - (lastMsgs[a]?.ms || 0);
+  });
   const rows = sortedIds.map(id => {
     const u = users[id];
     const unread = unreadCounts[id] || 0;
     const typing = isTypingToMe(u, id);
     const online = isOnline(u, id);
     const lm = lastMsgs[id];
+    const isSel = selectedChats.has(id);
+    const isPin = pinnedChats.has(id);
+    const isMute = mutedChats.has(id);
 
-    const row = el("button", "row" + (unread > 0 ? " has-unread" : ""));
+    const row = el("button", "row" + (unread > 0 ? " has-unread" : "") + (isSel ? " is-selected" : ""));
+    row.dataset.uid = id;
     const avWrap = el("span", "av-wrap");
     const av = el("span", "av");
     avatar(av, u);
     avWrap.append(av);
     if (online) avWrap.append(el("span", "online-dot"));
+    if (isSel) {
+      const ck = el("span", "row-check");
+      ck.append(svgEl("M20 6 9 17l-5-5", {"stroke-width":"3"}));
+      avWrap.append(ck);
+    }
 
     const info = el("span", "info");
     info.append(el("b", "", u.name));
@@ -1945,17 +2104,28 @@ function draw(){
 
     const side = el("span", "row-side");
     if (lm?.ms) side.append(el("span", "row-time", formatRowTime(lm.ms)));
+    const badges = el("span", "row-badges");
+    if (isPin) {
+      badges.append(svgEl("M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z", {class:"row-ico is-pin"}));
+    }
+    if (isMute) {
+      badges.append(svgEl("M13.73 21a2 2 0 0 1-3.46 0M18.63 13A17.89 17.89 0 0 1 18 8M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14M1 1l22 22", {class:"row-ico"}));
+    }
     if (unread > 0) {
-      side.append(el("span", "unread-badge", unread > 99 ? "99+" : String(unread)));
+      badges.append(el("span", "unread-badge", unread > 99 ? "99+" : String(unread)));
+    }
+    if (badges.childElementCount) {
+      side.append(badges);
     } else if (!lm?.ms) {
       side.append(svgEl("m15 18-6-6 6-6", {class:"chev"}));
     }
 
     row.type = "button";
     row.append(avWrap, info, side);
-    row.onclick = () => openRoom(id);
+    attachHomeRowHandlers(row, id);
     return row;
   });
+  syncHomeSelBar();
   if (rows.length) {
     $("people").replaceChildren(...rows);
   } else {
@@ -1972,6 +2142,7 @@ function watchRoomUnread(id){
   roomWatched.add(id);
   const rId = [me, id].sort().join("_");
   onSnapshot(query(collection(db, "rooms", rId, "messages"), orderBy("at"), limitToLast(50)), snap => {
+    const isInitial = !roomInitDone[id];
     let newest = null;
     let count = 0;
     const seen = lastRead[id] || 0;
@@ -1980,7 +2151,25 @@ function watchRoomUnread(id){
       const ms = tsToMs(m.at);
       if (!newest || ms >= newest.ms) newest = {text: m.text || "", uid: m.uid, ms};
       if (m.uid === id && ms > seen) count++;
+      if (isInitial) notifiedMsgIds.add(d.id);
     }
+    if (!isInitial) {
+      for (const ch of snap.docChanges()) {
+        if (ch.type !== "added") continue;
+        const d = ch.doc;
+        if (notifiedMsgIds.has(d.id)) continue;
+        notifiedMsgIds.add(d.id);
+        const m = d.data({serverTimestamps:"estimate"});
+        if (m.uid !== id) continue;
+        const viewingThisRoom = (room === rId && document.visibilityState === "visible");
+        if (!viewingThisRoom) {
+          showMessageNotification(id, m.text || "");
+        } else if (!mutedChats.has(id)) {
+          playInChatSound();
+        }
+      }
+    }
+    roomInitDone[id] = true;
     if (newest) lastMsgs[id] = newest;
     if (room === rId && document.visibilityState === "visible") {
       markRoomRead(id, newest?.ms || Date.now());
@@ -1999,6 +2188,7 @@ function start(data){
   }
   mine = data;
   loadLastRead();
+  loadChatPrefs();
   show("home");
   $("numTxt").textContent = "رقمك " + data.num;
   $("num").onclick = () => navigator.clipboard?.writeText(data.num).then(() => toast("نسخنا رقمك ✅")).catch(() => toast("ما قدرنا ننسخ الرقم"));
@@ -2098,6 +2288,8 @@ $("dlg").onclose = async () => {
   try {
     const id = (await getDoc(doc(db,"numbers",num))).data().uid;
     if (id === me) return toast("دا رقمك إنت");
+    hiddenChats.delete(id);
+    saveChatPrefs();
     await setDoc(doc(db,"users",me,"contacts",id), {});
     await setDoc(doc(db,"users",id,"contacts",me), {});
     toast("تمت الإضافة ✅");
@@ -2388,7 +2580,7 @@ function openRoom(id){
   $("list").textContent = "";
   $("text").value = "";
   msgCache.clear();
-  history.pushState(null, "", "#chat");
+  ensureBackGuard();
   show("chat");
 
   stop = onSnapshot(query(messages(), orderBy("at"), limitToLast(120)), snap => {
@@ -2494,8 +2686,21 @@ const updateJumpBtn = () => {
 $("list").addEventListener("scroll", updateJumpBtn, {passive:true});
 $("jumpBottom").onclick = () => $("list").scrollTo({top:$("list").scrollHeight, behavior:"smooth"});
 
-$("back").onclick = () => history.back();
-addEventListener("popstate", () => {
+/* ===== إدارة زر الرجوع في الهاتف (خطوة واحدة للخلف بدون خروج مفاجئ) ===== */
+let guardInstalled = false, lastBackAt = 0, allowExitOnce = false;
+const ensureBackGuard = () => {
+  try {
+    if (!guardInstalled) {
+      history.replaceState({naserGuard: true}, "");
+      history.pushState({naserApp: true}, "");
+      guardInstalled = true;
+    } else if (!history.state?.naserApp) {
+      history.pushState({naserApp: true}, "");
+    }
+  } catch {}
+};
+
+const closeChatToHome = () => {
   clearSelection();
   clearReply();
   closeEmojiPanel();
@@ -2505,17 +2710,61 @@ addEventListener("popstate", () => {
   peerId = "";
   show("home");
   draw();
+};
+
+const handleBackStep = () => {
+  if ($("delDlg")?.open) { $("delDlg").close(); return true; }
+  if (!$("rxBar").hidden) { hideRxBar(); return true; }
+  if ($("peerProfileDlg")?.open) { $("peerProfileDlg").close(); return true; }
+  if ($("profile")?.open) { $("profile").close(); return true; }
+  if ($("dlg")?.open) { $("dlg").close(); return true; }
+  if (!$("emojiPanel").hidden) { closeEmojiPanel(); return true; }
+  if (selectedIds.size > 0) { clearSelection(); return true; }
+  if ($("delChatDlg")?.open) { $("delChatDlg").close(); return true; }
+  if (selectedChats.size > 0) { clearHomeSelection(); return true; }
+  if (!$("chat").hidden) { closeChatToHome(); return true; }
+  return false;
+};
+
+$("back").onclick = () => {
+  closeChatToHome();
+};
+
+// تفعيل حارس الرجوع بمجرد أول تفاعل/تحميل
+ensureBackGuard();
+addEventListener("popstate", () => {
+  if (allowExitOnce) { allowExitOnce = false; return; }
+  if (handleBackStep()) {
+    ensureBackGuard();
+    return;
+  }
+  const now = Date.now();
+  if (now - lastBackAt < 2000) {
+    allowExitOnce = true;
+    history.back();
+  } else {
+    lastBackAt = now;
+    toast("اضغط رجوع مرة ثانية للخروج");
+    ensureBackGuard();
+  }
+});
+
+// منع زر الإرسال من سحب التركيز (Focus) وإغلاق الكيبورد على أندرويد وآيفون
+["pointerdown", "mousedown"].forEach(ev => {
+  $("sendBtn").addEventListener(ev, e => e.preventDefault());
 });
 
 $("send").onsubmit = e => {
   e.preventDefault();
   const text = $("text").value.trim();
   if (!text || !room) return;
+  const keepKeyboard = $("emojiPanel").hidden;
   const payload = {uid: me, text, at: serverTimestamp()};
   if (replyTo) payload.reply = replyTo;
   stopTypingNow();
   $("text").value = "";
   clearReply();
+  if (keepKeyboard) $("text").focus({preventScroll: true});
   addDoc(messages(), payload).catch(() => toast("الرسالة ما اترسلت"));
   requestAnimationFrame(() => { $("list").scrollTop = $("list").scrollHeight; });
 };
@@ -2694,6 +2943,377 @@ $("ppCopy").onclick = () => {
     .then(() => toast("تم نسخ الرقم ✅"))
     .catch(() => toast("ما قدرنا ننسخ الرقم"));
 };
+
+/* ===== نظام إشعارات الرسائل (أثناء الفتح والخلفية) ===== */
+const NOTIF_KEY = "naserup_notif_enabled";
+const roomInitDone = {};
+const notifiedMsgIds = new Set();
+let inNotifTimer = null, inNotifPeerId = "", audioCtx = null;
+
+const isNotifSupported = () => typeof window !== "undefined" && "Notification" in window;
+const getNotifEnabled = () => {
+  try { return localStorage.getItem(NOTIF_KEY) !== "0"; } catch { return true; }
+};
+const setNotifEnabled = val => {
+  try { localStorage.setItem(NOTIF_KEY, val ? "1" : "0"); } catch {}
+  syncNotifBtn();
+};
+const syncNotifBtn = () => {
+  const b = $("notifBtn");
+  if (!b) return;
+  b.classList.remove("is-on", "is-muted");
+  if (!isNotifSupported()) {
+    b.hidden = true;
+    return;
+  }
+  const perm = Notification.permission;
+  const on = perm === "granted" && getNotifEnabled();
+  if (on) {
+    b.classList.add("is-on");
+    b.title = "الإشعارات مفعّلة (اضغط للكتم)";
+  } else if (perm === "granted" || perm === "denied") {
+    b.classList.add("is-muted");
+    b.title = perm === "denied" ? "الإشعارات محظورة من المتصفح" : "الإشعارات مكتومة (اضغط للتفعيل)";
+  } else {
+    b.title = "اضغط لتفعيل إشعارات الرسائل";
+  }
+};
+
+const unlockAudio = () => {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    // تشغيل إطار صامت لفتح قيود الصوت على أندرويد وiOS
+    const buf = audioCtx.createBuffer(1, 1, 22050);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  } catch {}
+};
+["pointerdown", "touchstart", "click", "keydown"].forEach(ev =>
+  document.addEventListener(ev, unlockAudio, {passive:true, once:true})
+);
+
+const ensureAudioCtx = () => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx) audioCtx = new AC();
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  return audioCtx;
+};
+
+// 1) نغمة إشعار احترافية (خارج المحادثة أو في الخلفية) — رنّة زجاجية دافئة (F5 -> C6)
+const playNotifSound = () => {
+  try {
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const bell = (freq, start, dur, peak, overtoneRatio = 2, overtonePeak = 0.06) => {
+      // النغمة الأساسية
+      const o1 = ctx.createOscillator();
+      const g1 = ctx.createGain();
+      o1.type = "sine";
+      o1.frequency.setValueAtTime(freq, now + start);
+      g1.gain.setValueAtTime(0.0001, now + start);
+      g1.gain.linearRampToValueAtTime(peak, now + start + 0.012);
+      g1.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+      o1.connect(g1).connect(ctx.destination);
+      o1.start(now + start);
+      o1.stop(now + start + dur + 0.03);
+
+      // توافقية زجاجية ناعمة تعطي فخامة ووضوح على سماعة الهاتف
+      const o2 = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      o2.type = "triangle";
+      o2.frequency.setValueAtTime(freq * overtoneRatio, now + start);
+      g2.gain.setValueAtTime(0.0001, now + start);
+      g2.gain.linearRampToValueAtTime(overtonePeak, now + start + 0.008);
+      g2.gain.exponentialRampToValueAtTime(0.0001, now + start + dur * 0.65);
+      o2.connect(g2).connect(ctx.destination);
+      o2.start(now + start);
+      o2.stop(now + start + dur * 0.7);
+    };
+
+    bell(698.46, 0.00, 0.28, 0.30, 2, 0.07);  // F5
+    bell(1046.50, 0.10, 0.42, 0.36, 2, 0.09); // C6
+    bell(1318.51, 0.10, 0.32, 0.11, 2, 0.03); // E6 (لمسة دفء)
+  } catch {}
+};
+
+// 2) صوت خفيف ولطيف جداً (داخل نفس المحادثة) — فقاعة ناعمة (Bubble Pop)
+const playInChatSound = () => {
+  try {
+    if (!getNotifEnabled()) return;
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(520, now);
+    o.frequency.exponentialRampToValueAtTime(920, now + 0.055);
+    o.frequency.exponentialRampToValueAtTime(760, now + 0.12);
+
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.24, now + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+
+    o.connect(g).connect(ctx.destination);
+    o.start(now);
+    o.stop(now + 0.15);
+  } catch {}
+};
+
+const showInAppBanner = (id, name, text) => {
+  const b = $("inAppNotif");
+  if (!b) return;
+  inNotifPeerId = id;
+  avatar($("inNotifAv"), users[id] || {name});
+  $("inNotifName").textContent = name;
+  $("inNotifText").textContent = text;
+  b.hidden = false;
+  clearTimeout(inNotifTimer);
+  inNotifTimer = setTimeout(() => { b.hidden = true; }, 4200);
+};
+
+$("inAppNotif").onclick = () => {
+  $("inAppNotif").hidden = true;
+  clearTimeout(inNotifTimer);
+  if (inNotifPeerId && users[inNotifPeerId]) openRoom(inNotifPeerId);
+};
+
+const showMessageNotification = async (senderId, text) => {
+  if (!getNotifEnabled() || mutedChats.has(senderId)) return;
+  const sender = users[senderId] || {};
+  const name = sender.name || "رسالة جديدة";
+  const body = (text || "رسالة جديدة").slice(0, 140);
+
+  playNotifSound();
+  navigator.vibrate?.([40, 50, 40]);
+
+  const isVisible = document.visibilityState === "visible";
+  // داخل التطبيق (لكن في محادثة أخرى أو الشاشة الرئيسية)
+  if (isVisible) {
+    showInAppBanner(senderId, name, body);
+    return;
+  }
+
+  // التطبيق في الخلفية / تبويب غير نشط
+  if (!isNotifSupported() || Notification.permission !== "granted") return;
+  const opts = {
+    body,
+    icon: "icon-192.png?v=2",
+    badge: "favicon.png?v=2",
+    tag: "naserup_" + senderId,
+    renotify: true,
+    dir: "rtl",
+    lang: "ar"
+  };
+  try {
+    const reg = await navigator.serviceWorker?.getRegistration?.();
+    if (reg?.showNotification) {
+      await reg.showNotification(name, opts);
+      return;
+    }
+  } catch {}
+  try {
+    const n = new Notification(name, opts);
+    n.onclick = () => {
+      try { window.focus(); } catch {}
+      if (users[senderId]) openRoom(senderId);
+      n.close();
+    };
+  } catch {}
+};
+
+$("notifBtn").onclick = async () => {
+  if (!isNotifSupported()) return toast("متصفحك لا يدعم الإشعارات");
+  if (Notification.permission === "default") {
+    try {
+      const res = await Notification.requestPermission();
+      if (res === "granted") {
+        setNotifEnabled(true);
+        playNotifSound();
+        toast("تم تفعيل إشعارات الرسائل 🔔");
+      } else {
+        toast("لم يتم منح إذن الإشعارات");
+      }
+    } catch {
+      toast("تعذر تفعيل الإشعارات");
+    }
+    syncNotifBtn();
+    return;
+  }
+  if (Notification.permission === "denied") {
+    return toast("الإشعارات محظورة. فعّلها من إعدادات المتصفح.");
+  }
+  const next = !getNotifEnabled();
+  setNotifEnabled(next);
+  if (next) playNotifSound();
+  toast(next ? "تم تشغيل الإشعارات 🔔" : "تم كتم الإشعارات 🔕");
+};
+syncNotifBtn();
+
+/* ===== تحسينات ccc لتجربة الموبايل ===== */
+if (window.visualViewport) {
+  let prevH = window.visualViewport.height;
+  window.visualViewport.addEventListener("resize", () => {
+    const h = window.visualViewport.height;
+    const list = $("list");
+    if (!$("chat").hidden && list && h < prevH) {
+      const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 220;
+      if (nearBottom) requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
+    }
+    prevH = h;
+  });
+}
+addEventListener("offline", () => {
+  toast("انقطع الاتصال بالإنترنت");
+});
+addEventListener("online", () => {
+  if (me && mine) sendPresence(true);
+  toast("عاد الاتصال بالإنترنت ✅");
+});
+
+/* ===== إدارة تحديد المحادثات المتعدد من الخارج ===== */
+const selectedChats = new Set();
+let pinnedChats = new Set(), mutedChats = new Set(), hiddenChats = new Set();
+let homePressTimer = null, homePressStart = null, suppressHomeClick = false;
+
+const loadChatPrefs = () => {
+  try {
+    pinnedChats = new Set(JSON.parse(localStorage.getItem("naserup_pinned_" + me) || "[]"));
+    mutedChats = new Set(JSON.parse(localStorage.getItem("naserup_muted_" + me) || "[]"));
+    hiddenChats = new Set(JSON.parse(localStorage.getItem("naserup_hidden_" + me) || "[]"));
+  } catch {}
+};
+const saveChatPrefs = () => {
+  try {
+    localStorage.setItem("naserup_pinned_" + me, JSON.stringify([...pinnedChats]));
+    localStorage.setItem("naserup_muted_" + me, JSON.stringify([...mutedChats]));
+    localStorage.setItem("naserup_hidden_" + me, JSON.stringify([...hiddenChats]));
+  } catch {}
+};
+const clearHomeSelection = () => {
+  selectedChats.clear();
+  syncHomeSelBar();
+  draw();
+};
+const syncHomeSelBar = () => {
+  const active = selectedChats.size > 0;
+  if ($("homeBar")) $("homeBar").hidden = active;
+  if ($("homeSelBar")) $("homeSelBar").hidden = !active;
+  if ($("hsCount")) $("hsCount").textContent = String(selectedChats.size);
+};
+const toggleChatSelect = id => {
+  if (selectedChats.has(id)) selectedChats.delete(id);
+  else selectedChats.add(id);
+  draw();
+};
+
+const attachHomeRowHandlers = (row, id) => {
+  const cancel = () => {
+    clearTimeout(homePressTimer);
+    homePressTimer = null;
+    homePressStart = null;
+    row.classList.remove("pressing");
+  };
+  row.addEventListener("pointerdown", e => {
+    homePressStart = {x: e.clientX, y: e.clientY};
+    suppressHomeClick = false;
+    if (!selectedChats.size) {
+      row.classList.add("pressing");
+      homePressTimer = setTimeout(() => {
+        suppressHomeClick = true;
+        row.classList.remove("pressing");
+        navigator.vibrate?.(18);
+        toggleChatSelect(id);
+      }, 420);
+    }
+  });
+  row.addEventListener("pointermove", e => {
+    if (!homePressStart) return;
+    if (Math.hypot(e.clientX - homePressStart.x, e.clientY - homePressStart.y) > 10) cancel();
+  });
+  row.addEventListener("pointerup", cancel);
+  row.addEventListener("pointercancel", cancel);
+  row.addEventListener("pointerleave", cancel);
+  row.addEventListener("contextmenu", e => e.preventDefault());
+  row.addEventListener("click", () => {
+    if (suppressHomeClick) { suppressHomeClick = false; return; }
+    if (selectedChats.size > 0) toggleChatSelect(id);
+    else openRoom(id);
+  });
+};
+
+$("hsClose").onclick = clearHomeSelection;
+$("hsAll").onclick = () => {
+  const visible = ids.filter(id => users[id] && !hiddenChats.has(id));
+  if (selectedChats.size === visible.length) selectedChats.clear();
+  else visible.forEach(id => selectedChats.add(id));
+  draw();
+};
+$("hsPin").onclick = () => {
+  if (!selectedChats.size) return;
+  const allPinned = [...selectedChats].every(id => pinnedChats.has(id));
+  selectedChats.forEach(id => {
+    if (allPinned) pinnedChats.delete(id);
+    else pinnedChats.add(id);
+  });
+  saveChatPrefs();
+  toast(allPinned ? "تم إلغاء التثبيت" : "تم تثبيت المحادثات المحددة 📌");
+  clearHomeSelection();
+};
+$("hsMute").onclick = () => {
+  if (!selectedChats.size) return;
+  const allMuted = [...selectedChats].every(id => mutedChats.has(id));
+  selectedChats.forEach(id => {
+    if (allMuted) mutedChats.delete(id);
+    else mutedChats.add(id);
+  });
+  saveChatPrefs();
+  toast(allMuted ? "تم تشغيل إشعارات المحادثات 🔔" : "تم كتم المحادثات المحددة 🔕");
+  clearHomeSelection();
+};
+$("hsRead").onclick = () => {
+  if (!selectedChats.size) return;
+  selectedChats.forEach(id => markRoomRead(id, lastMsgs[id]?.ms || Date.now()));
+  toast("تم التحديد كمقروءة ✅");
+  clearHomeSelection();
+};
+$("hsDel").onclick = () => {
+  if (!selectedChats.size) return;
+  $("delChatTitle").textContent = selectedChats.size === 1 ? "حذف هذه المحادثة؟" : `حذف ${selectedChats.size} محادثات؟`;
+  $("delChatDlg").showModal();
+};
+$("delChatCancel").onclick = () => $("delChatDlg").close();
+$("delChatDlg").addEventListener("click", e => {
+  if (e.target === $("delChatDlg")) $("delChatDlg").close();
+});
+$("delChatOk").onclick = async () => {
+  $("delChatDlg").close();
+  const list = [...selectedChats];
+  clearHomeSelection();
+  let removedServer = 0;
+  for (const id of list) {
+    pinnedChats.delete(id);
+    mutedChats.delete(id);
+    hiddenChats.add(id);
+    try {
+      await deleteDoc(doc(db, "users", me, "contacts", id));
+      hiddenChats.delete(id);
+      removedServer++;
+    } catch {}
+  }
+  saveChatPrefs();
+  draw();
+  toast(list.length === 1 ? "تم حذف المحادثة" : `تم حذف ${list.length} محادثات`);
+};
 </script>
 
 <dialog id="peerProfileDlg" class="peer-dialog">
@@ -2728,5 +3348,27 @@ $("ppCopy").onclick = () => {
   </div>
 </dialog>
 
+
+<button id="inAppNotif" class="inapp-notif" type="button" hidden>
+  <span id="inNotifAv" class="av"></span>
+  <span class="inapp-notif-body">
+    <b id="inNotifName" dir="auto"></b>
+    <span id="inNotifText" dir="auto"></span>
+  </span>
+</button>
+
+
+<dialog id="delChatDlg" class="peer-dialog" style="width:min(88vw,320px)">
+  <div class="peer-dlg-body" style="padding:20px;gap:12px;text-align:center">
+    <h3 id="delChatTitle" style="margin:0;font-size:17px;font-weight:800">حذف المحادثة؟</h3>
+    <p style="margin:0;font-size:13.5px;color:var(--soft)">ستُزال المحادثة المحددة من قائمة محادثاتك.</p>
+    <div style="display:flex;gap:8px;margin-top:4px">
+      <button id="delChatCancel" type="button" style="flex:1;padding:11px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);font-weight:700">إلغاء</button>
+      <button id="delChatOk" type="button" style="flex:1;padding:11px;border-radius:14px;background:#ef4444;color:#fff;font-weight:700">حذف</button>
+    </div>
+  </div>
+</dialog>
+
 </body>
 </html>
+```
