@@ -26,6 +26,23 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Ensure HTTPS scheme in capacitor.config.json
+        run: |
+          python3 - << 'PYEOF'
+          import json, os
+          path = "capacitor.config.json"
+          if os.path.exists(path):
+              with open(path, "r", encoding="utf-8") as f:
+                  cfg = json.load(f)
+              srv = cfg.setdefault("server", {})
+              srv["androidScheme"] = "https"
+              with open(path, "w", encoding="utf-8") as f:
+                  json.dump(cfg, f, indent=2)
+              print("Updated capacitor.config.json:", cfg.get("server"))
+          else:
+              print("capacitor.config.json not found, skipping")
+          PYEOF
+
       - name: Add Android platform
         run: |
           if [ ! -d "android" ]; then
@@ -33,28 +50,65 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Add microphone permissions to AndroidManifest.xml
+      - name: Configure microphone permissions and native prompt
         run: |
           python3 - << 'PYEOF'
-          path = "android/app/src/main/AndroidManifest.xml"
-          with open(path, "r", encoding="utf-8") as f:
+          import glob, re
+
+          # 1. AndroidManifest.xml
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r", encoding="utf-8") as f:
               text = f.read()
-          perms = [
-              "android.permission.RECORD_AUDIO",
-              "android.permission.MODIFY_AUDIO_SETTINGS",
+          needed = [
+              ("android.permission.RECORD_AUDIO", '    <uses-permission android:name="android.permission.RECORD_AUDIO" />'),
+              ("android.permission.MODIFY_AUDIO_SETTINGS", '    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />'),
+              ("android.hardware.microphone", '    <uses-feature android:name="android.hardware.microphone" android:required="false" />'),
           ]
-          missing = [
-              f'    <uses-permission android:name="{p}" />'
-              for p in perms
-              if p not in text
-          ]
+          missing = [line for key, line in needed if key not in text]
           if missing:
-              assert "</manifest>" in text, "Invalid AndroidManifest.xml"
+              assert "</manifest>" in text, "Missing </manifest>"
               text = text.replace("</manifest>", "\n".join(missing) + "\n</manifest>", 1)
-              with open(path, "w", encoding="utf-8") as f:
+              with open(manifest_path, "w", encoding="utf-8") as f:
                   f.write(text)
-          for p in perms:
-              print(p, "->", p in text)
+          for key, _ in needed:
+              print(key, "->", key in text)
+
+          # 2. MainActivity.java (request RECORD_AUDIO at app launch)
+          matches = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)
+          assert matches, "MainActivity.java not found"
+          main_path = matches[0]
+          with open(main_path, "r", encoding="utf-8") as f:
+              src = f.read()
+          m = re.search(r"package\s+([\w.]+)\s*;", src)
+          assert m, "Package declaration not found in MainActivity.java"
+          pkg = m.group(1)
+          java_code = f"""package {pkg};
+
+          import android.Manifest;
+          import android.content.pm.PackageManager;
+          import android.os.Bundle;
+          import androidx.core.app.ActivityCompat;
+          import androidx.core.content.ContextCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {{
+              @Override
+              public void onCreate(Bundle savedInstanceState) {{
+                  super.onCreate(savedInstanceState);
+                  if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+                          != PackageManager.PERMISSION_GRANTED) {{
+                      ActivityCompat.requestPermissions(
+                          this,
+                          new String[]{{Manifest.permission.RECORD_AUDIO}},
+                          1001
+                      );
+                  }}
+              }}
+          }}
+          """
+          with open(main_path, "w", encoding="utf-8") as f:
+              f.write(java_code)
+          print("Patched MainActivity.java:", main_path)
           PYEOF
 
       - name: Set Android app icon from icon-512.png
