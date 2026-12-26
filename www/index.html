@@ -532,159 +532,6 @@ header .av{
   box-shadow:0 2px 8px rgba(0,0,0,.06);
 }
 
-/* ===== نقطة الاتصال + شارة الرسائل غير المقروءة + حالة الكتابة ===== */
-.av-wrap{
-  position:relative;
-  flex:none;
-  width:46px;
-  height:46px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-}
-header .av-wrap{width:40px;height:40px}
-.online-dot{
-  position:absolute;
-  top:0;
-  right:0;
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  background:#22c55e;
-  border:2.5px solid var(--card);
-  box-shadow:0 0 0 1px rgba(34,197,94,.22);
-  pointer-events:none;
-  z-index:2;
-}
-header .online-dot{
-  width:12px;
-  height:12px;
-  border-color:#1948cf;
-  top:-1px;
-  right:-1px;
-}
-@media (prefers-color-scheme:dark){
-  header .online-dot{border-color:#12224d}
-}
-.online-dot::after{
-  content:"";
-  position:absolute;
-  inset:-3px;
-  border-radius:50%;
-  border:2px solid #22c55e;
-  opacity:0;
-  animation:onlinePulse 2.4s ease-out infinite;
-}
-@keyframes onlinePulse{
-  0%{transform:scale(.75);opacity:.65}
-  70%,100%{transform:scale(1.45);opacity:0}
-}
-.row-side{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  justify-content:center;
-  gap:5px;
-  flex:none;
-  min-width:26px;
-}
-.row-time{
-  font-size:11.5px;
-  font-weight:600;
-  color:var(--soft);
-  white-space:nowrap;
-  line-height:1;
-}
-.row.has-unread .row-time{color:#16a34a}
-@media (prefers-color-scheme:dark){
-  .row.has-unread .row-time{color:#4ade80}
-}
-.unread-badge{
-  min-width:22px;
-  height:22px;
-  padding:0 6px;
-  border-radius:999px;
-  background:#22c55e;
-  color:#ffffff;
-  font-size:12px;
-  font-weight:800;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  line-height:1;
-  box-shadow:0 2px 8px rgba(34,197,94,.38);
-  animation:badgePop .22s cubic-bezier(.22,1.28,.36,1);
-}
-@keyframes badgePop{
-  0%{transform:scale(.5);opacity:0}
-  100%{transform:scale(1);opacity:1}
-}
-.row small.is-typing,
-#peernum.is-typing{
-  color:#22c55e!important;
-  font-weight:700;
-}
-#peernum.is-online{
-  color:#86efac!important;
-  font-weight:600;
-}
-.row small.preview{
-  direction:auto;
-  text-align:right;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.row.has-unread small.preview{
-  color:var(--ink);
-  font-weight:600;
-}
-.peer-meta small{
-  display:block;
-  font-size:12.5px;
-  opacity:.92;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-/* ===== السحب للرد (Swipe to Reply) ===== */
-.msg-row{
-  position:relative;
-  touch-action:pan-y;
-}
-.swipe-ico{
-  position:absolute;
-  top:50%;
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  background:rgba(31,89,235,.14);
-  color:var(--blue);
-  display:grid;
-  place-items:center;
-  pointer-events:none;
-  opacity:0;
-  transform:translateY(-50%) scale(.55);
-  transition:opacity .15s ease,transform .15s ease,background .15s ease,color .15s ease;
-  z-index:0;
-}
-.msg-row.me .swipe-ico{left:8px}
-.msg-row:not(.me) .swipe-ico{right:8px}
-.swipe-ico svg{width:18px;height:18px}
-.swipe-ico.ready{
-  background:var(--blue);
-  color:#fff;
-  box-shadow:0 4px 12px rgba(31,89,235,.35);
-}
-.msg-row .msg{
-  position:relative;
-  z-index:1;
-  will-change:transform;
-}
-.msg-row.swiping .msg{transition:none!important}
-.msg-row .msg.snap-back{transition:transform .24s cubic-bezier(.22,1,.36,1)}
-
 /* صف الرسالة (يدعم التحديد الكامل بالمسك المطول) */
 .msg-row{
   display:flex;
@@ -739,27 +586,8 @@ header .online-dot{
   opacity:.72;
   direction:ltr;
 }
-.msg.me .msg-foot{color:rgba(224,236,255,.88);opacity:.95}
-.msg-foot svg{width:14px;height:14px;flex:none}
-.msg-tick{
-  display:inline-flex;
-  align-items:center;
-  line-height:1;
-}
-.msg-tick.pending svg{width:12px;height:12px;opacity:.75}
-.msg-tick.sent svg{width:14px;height:14px;color:rgba(224,236,255,.78)}
-.msg-tick.delivered svg{width:17px;height:15px;color:rgba(224,236,255,.88)}
-.msg-tick.read svg{
-  width:17px;
-  height:15px;
-  color:#53d6ff;
-  filter:drop-shadow(0 0 4px rgba(83,214,255,.55));
-  animation:tickBlue .28s cubic-bezier(.22,1.3,.36,1);
-}
-@keyframes tickBlue{
-  0%{transform:scale(.75);opacity:.6}
-  100%{transform:scale(1);opacity:1}
-}
+.msg.me .msg-foot{color:#e0ecff}
+.msg-foot svg{width:13px;height:13px;flex:none}
 
 /* بطاقة الرد المقتبس داخل الرسالة */
 .quote{
@@ -1113,271 +941,189 @@ dialog strong{font-size:17px;text-align:center}
 #update button{background:var(--blue);color:#fff;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:700}
 @keyframes up{from{transform:translateY(16px);opacity:0}}
 
+
+/* =========================================================
+   الوسائط: إرفاق صور وملفات + رسائل صوتية + عارض الصور
+   ========================================================= */
+.composer-area{position:relative}
+#attachMenu{
+  position:absolute;
+  left:14px;
+  bottom:calc(100% + 6px);
+  z-index:30;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:6px;
+  display:grid;
+  gap:4px;
+  min-width:170px;
+  box-shadow:var(--shadow-lg);
+  animation:popIn .16s cubic-bezier(.16,1,.3,1) both;
+}
+#attachMenu button{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  color:var(--ink);
+  font-size:14.5px;
+  font-weight:600;
+  text-align:right;
+  transition:background .12s ease;
+}
+#attachMenu button:active{background:var(--card-2)}
+.att-ico{
+  width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;color:#fff;flex:none;
+}
+.att-ico.img{background:linear-gradient(135deg,#2563eb,#38bdf8)}
+.att-ico.doc{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+.att-ico svg{width:18px;height:18px}
+
+.pill-icon{
+  width:36px;height:36px;flex:none;border-radius:50%;
+  display:grid;place-items:center;color:var(--soft);
+  transition:color .15s ease,background .15s ease;
+}
+.pill-icon:active{background:var(--card-2)}
+.pill-icon.active{color:var(--blue-bright);background:var(--card-2)}
+.pill-icon svg{width:21px;height:21px}
+
+#recBar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:5px 8px 5px 6px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+.rec-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:#ef4444;flex:none;
+  box-shadow:0 0 0 4px rgba(239,68,68,.2);
+  animation:recPulse 1.1s ease-in-out infinite;
+}
+@keyframes recPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+#recTime{
+  font-size:15px;font-weight:700;direction:ltr;
+  font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.rec-hint{flex:1;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recCancel{
+  width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;color:#ef4444;
+  background:rgba(239,68,68,.12);
+}
+#recSend{
+  width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#2563eb,#1746c7);
+  box-shadow:0 4px 12px rgba(31,89,235,.32);
+}
+
+#uploadBar{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:6px;padding:7px 12px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:14px;font-size:13px;font-weight:600;color:var(--ink);
+}
+#uploadBar .up-track{flex:1;height:5px;border-radius:999px;background:var(--card-2);overflow:hidden}
+#uploadBar .up-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#2563eb);border-radius:999px;transition:width .18s ease}
+
+/* فقاعة الصورة */
+.msg-img{
+  display:block;
+  width:min(240px,68vw);
+  max-height:300px;
+  object-fit:cover;
+  border-radius:13px;
+  margin:-2px -5px 4px;
+  cursor:pointer;
+  background:rgba(15,27,61,.12);
+}
+.msg.media-only{padding:6px 6px 5px}
+.msg.media-only .msg-img{margin:0 0 2px}
+.msg.media-only .msg-foot{padding-inline:4px}
+
+/* فقاعة الرسالة الصوتية */
+.audio-card{
+  display:flex;align-items:center;gap:9px;
+  min-width:210px;max-width:255px;
+  padding:4px 2px 2px;
+}
+.aud-play{
+  width:38px;height:38px;flex:none;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(37,99,235,.15);color:var(--blue-bright);
+}
+.msg.me .aud-play{background:rgba(255,255,255,.22);color:#fff}
+.aud-play svg{width:18px;height:18px}
+.aud-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.aud-range{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:4px;border-radius:999px;
+  background:rgba(100,116,139,.35);outline:none;cursor:pointer;
+  padding:0;border:0;
+}
+.msg.me .aud-range{background:rgba(255,255,255,.35)}
+.aud-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+  background:var(--blue-bright);border:0;
+}
+.msg.me .aud-range::-webkit-slider-thumb{background:#fff}
+.aud-dur{font-size:11px;opacity:.8;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+
+/* فقاعة الملف */
+.file-card{
+  display:flex;align-items:center;gap:10px;
+  min-width:205px;max-width:265px;
+  padding:8px 10px;border-radius:12px;
+  background:rgba(15,27,61,.06);
+  text-decoration:none;color:inherit;
+}
+@media(prefers-color-scheme:dark){.file-card{background:rgba(255,255,255,.08)}}
+.msg.me .file-card{background:rgba(255,255,255,.16);color:#fff}
+.file-ext{
+  width:40px;height:40px;flex:none;border-radius:10px;
+  display:grid;place-items:center;font-size:10.5px;font-weight:800;
+  background:var(--blue);color:#fff;letter-spacing:.02em;text-transform:uppercase;
+}
+.msg.me .file-ext{background:rgba(255,255,255,.24)}
+.file-info{flex:1;min-width:0}
+.file-info b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-info small{font-size:11.5px;opacity:.78;direction:ltr;display:block;text-align:right}
+.file-dl{width:20px;height:20px;flex:none;opacity:.82}
+
+/* عارض الصور بملء الشاشة */
+#lightbox{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(3,7,18,.95);
+  display:flex;flex-direction:column;
+}
+.lb-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:calc(12px + env(safe-area-inset-top)) 14px 10px;
+  color:#fff;
+}
+.lb-top a,.lb-top button{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.14);color:#fff;
+  display:grid;place-items:center;text-decoration:none;
+}
+#lbImg{
+  flex:1;min-height:0;width:100%;object-fit:contain;padding:8px;
+}
+
 @media(prefers-reduced-motion:reduce){
   #update,.brand-grid,.aurora,.spark,.logo-stage,.logo-glow,.logo-ring,.logo-frame,.logo-frame::before,.app-icon-img,.brand-title,.brand-sub,.brand-pills,.splash-footer,.status-dot,.panel{
     animation:none!important;
   }
   #splash{transition:none}
 }
-
-/* ===== الملف الشخصي للطرف الآخر داخل المحادثة ===== */
-.peer-trigger{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  flex:1;
-  min-width:0;
-  padding:3px 6px;
-  margin:-3px -6px;
-  border-radius:14px;
-  text-align:right;
-  transition:background .15s ease;
-}
-.peer-trigger:active{background:rgba(255,255,255,.14)}
-.peer-dialog{
-  padding:0;
-  border:0;
-  border-radius:26px;
-  width:min(92vw,360px);
-  max-width:92vw;
-  background:var(--card);
-  color:var(--ink);
-  box-shadow:0 24px 64px rgba(4,13,43,.45);
-  overflow:hidden;
-}
-.peer-dialog::backdrop{
-  background:rgba(4,13,43,.62);
-  backdrop-filter:blur(5px);
-}
-.peer-dlg-head{
-  position:relative;
-  background:var(--header-bg);
-  color:#fff;
-  padding:26px 20px 22px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  text-align:center;
-  gap:8px;
-}
-.peer-dlg-close{
-  position:absolute;
-  top:12px;
-  left:12px;
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:#fff;
-  background:rgba(255,255,255,.14);
-}
-.peer-dlg-close:active{background:rgba(255,255,255,.26)}
-.peer-dlg-close svg{width:18px;height:18px}
-.peer-big-wrap{
-  position:relative;
-  width:92px;
-  height:92px;
-  margin-bottom:4px;
-}
-.peer-big-wrap .av{
-  width:92px;
-  height:92px;
-  font-size:34px;
-  border:3px solid rgba(255,255,255,.72);
-  box-shadow:0 10px 28px rgba(0,0,0,.28);
-}
-.peer-big-wrap .online-dot{
-  width:18px;
-  height:18px;
-  border-width:3px;
-  border-color:#1948cf;
-  top:4px;
-  right:4px;
-}
-@media (prefers-color-scheme:dark){
-  .peer-big-wrap .online-dot{border-color:#12224d}
-}
-.peer-dlg-head h2{
-  margin:0;
-  font-size:20px;
-  font-weight:800;
-  line-height:1.25;
-}
-.peer-dlg-status{
-  font-size:13px;
-  font-weight:600;
-  color:rgba(255,255,255,.88);
-  padding:3px 12px;
-  border-radius:999px;
-  background:rgba(255,255,255,.14);
-}
-.peer-dlg-status.is-online{color:#86efac;background:rgba(34,197,94,.2)}
-.peer-dlg-status.is-typing{color:#86efac;background:rgba(34,197,94,.25)}
-.peer-dlg-body{
-  padding:16px 18px 20px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.peer-info-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px 14px;
-  border-radius:16px;
-  background:var(--card-2);
-  border:1px solid var(--line);
-}
-.peer-info-label{
-  font-size:12.5px;
-  color:var(--soft);
-  font-weight:600;
-}
-.peer-info-val{
-  font-size:14.5px;
-  font-weight:700;
-  color:var(--ink);
-  text-align:left;
-}
-.peer-copy-btn{
-  padding:6px 12px;
-  border-radius:999px;
-  background:var(--blue-soft);
-  color:var(--blue);
-  font-size:12.5px;
-  font-weight:700;
-  flex:none;
-}
-.peer-copy-btn:active{opacity:.75}
-.peer-dlg-done{
-  margin-top:4px;
-  width:100%;
-  padding:12px;
-  border-radius:16px;
-  background:var(--blue);
-  color:#fff;
-  font-size:15px;
-  font-weight:700;
-}
-.peer-dlg-done:active{opacity:.9}
-
-
-/* ===== زر وإشعارات الرسائل الفورية ===== */
-.notif-btn{
-  width:38px;
-  height:38px;
-  flex:none;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:rgba(255,255,255,.88);
-  background:rgba(255,255,255,.14);
-  transition:background .15s ease,transform .12s ease,color .15s ease;
-}
-.notif-btn:active{transform:scale(.92);background:rgba(255,255,255,.26)}
-.notif-btn.is-on{
-  color:#86efac;
-  background:rgba(34,197,94,.22);
-  box-shadow:0 0 0 1px rgba(134,239,172,.35);
-}
-.notif-btn.is-muted{opacity:.58}
-.notif-btn svg{width:19px;height:19px}
-
-.inapp-notif{
-  position:fixed;
-  top:calc(env(safe-area-inset-top,0px) + 12px);
-  left:12px;
-  right:12px;
-  z-index:9998;
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:11px 14px;
-  border-radius:18px;
-  background:var(--card);
-  color:var(--ink);
-  border:1px solid var(--line);
-  box-shadow:0 16px 38px rgba(4,13,43,.28);
-  cursor:pointer;
-  text-align:right;
-  animation:notifSlide .28s cubic-bezier(.22,1.15,.36,1);
-}
-@keyframes notifSlide{
-  0%{transform:translateY(-130%);opacity:0}
-  100%{transform:translateY(0);opacity:1}
-}
-.inapp-notif .av{width:40px;height:40px;font-size:15px;flex:none}
-.inapp-notif-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.inapp-notif-body b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inapp-notif-body span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-
-/* ===== تحديد المحادثات المتعددة من الخارج (Home Multi-Select) ===== */
-.row.is-selected{
-  background:var(--sel-bg)!important;
-  border-color:rgba(31,89,235,.48)!important;
-  box-shadow:0 0 0 1px rgba(31,89,235,.22),var(--shadow);
-}
-.row.pressing{
-  transform:scale(.975);
-  background:var(--card-2);
-}
-.row-check{
-  position:absolute;
-  inset:auto auto -2px -2px;
-  width:20px;
-  height:20px;
-  border-radius:50%;
-  background:var(--blue);
-  color:#fff;
-  border:2.5px solid var(--card);
-  display:grid;
-  place-items:center;
-  z-index:3;
-  box-shadow:0 2px 6px rgba(31,89,235,.4);
-  animation:badgePop .18s cubic-bezier(.22,1.3,.36,1);
-}
-.row-check svg{width:11px;height:11px}
-.row-badges{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-}
-.row-ico{
-  width:14px;
-  height:14px;
-  color:var(--soft);
-  opacity:.82;
-  flex:none;
-}
-.row-ico.is-pin{color:var(--blue);opacity:.95}
-.home-sel-bar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:6px;
-  width:100%;
-}
-.home-sel-right{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  min-width:0;
-}
-.home-sel-actions{
-  display:flex;
-  align-items:center;
-  gap:2px;
-}
-.home-sel-actions .icon-btn{
-  width:36px;
-  height:36px;
-}
-.home-sel-actions .icon-btn svg{width:19px;height:19px}
-.home-sel-actions .icon-btn.danger{color:#fecaca}
-
 </style>
 </head>
 <body>
@@ -1467,47 +1213,18 @@ dialog strong{font-size:17px;text-align:center}
 <!-- الصفحة الرئيسية -->
 <div id="home" class="app" hidden>
   <header class="topbar">
-    <div id="homeBar" class="bar">
+    <div class="bar">
       <h1 class="brand-name">NaserUp</h1>
       <button id="num" class="num-chip" type="button" title="اضغط لنسخ رقمك">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         <span id="numTxt"></span>
       </button>
-      <button id="notifBtn" class="notif-btn" type="button" aria-label="إشعارات الرسائل" title="تفعيل إشعارات الرسائل">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-      </button>
       <button id="me" class="av" type="button" aria-label="ملفي الشخصي"></button>
-    </div>
-    <!-- شريط تحديد المحادثات المتعدد -->
-    <div id="homeSelBar" class="bar home-sel-bar" hidden>
-      <div class="home-sel-right">
-        <button id="hsClose" class="icon-btn" type="button" aria-label="إلغاء التحديد">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-        <span id="hsCount" class="sel-count">0</span>
-      </div>
-      <div class="home-sel-actions">
-        <button id="hsAll" class="icon-btn" type="button" aria-label="تحديد الكل" title="تحديد الكل">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        </button>
-        <button id="hsPin" class="icon-btn" type="button" aria-label="تثبيت" title="تثبيت / إلغاء التثبيت">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-        </button>
-        <button id="hsMute" class="icon-btn" type="button" aria-label="كتم الإشعارات" title="كتم / تشغيل الإشعارات">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-        </button>
-        <button id="hsRead" class="icon-btn" type="button" aria-label="تحديد كمقروءة" title="تحديد كمقروءة">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4.5 4.5L16.5 7.5M8.5 13l4.5 4.5L23 7.5"/></svg>
-        </button>
-        <button id="hsDel" class="icon-btn danger" type="button" aria-label="حذف المحادثة" title="حذف المحادثات المحددة">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-        </button>
-      </div>
     </div>
   </header>
   <div id="people"></div>
   <div class="fab-wrap">
-    <button id="add" class="btn-primary" type="button" disabled>
+    <button id="add" class="btn-primary" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
       إضافة رقم
     </button>
@@ -1519,16 +1236,11 @@ dialog strong{font-size:17px;text-align:center}
   <header class="topbar">
     <!-- الشريط العادي: الاسم والصورة يمين، وسهم الرجوع أقصى الشمال -->
     <div id="chatBar" class="bar">
-      <button id="peerOpen" class="peer-trigger" type="button" aria-label="عرض الملف الشخصي">
-        <div class="av-wrap">
-          <div id="peerav" class="av"></div>
-          <span id="peerDot" class="online-dot" hidden></span>
-        </div>
-        <div class="peer-meta">
-          <h1 id="peer" dir="auto"></h1>
-          <small id="peernum" dir="auto"></small>
-        </div>
-      </button>
+      <div id="peerav" class="av"></div>
+      <div class="peer-meta">
+        <h1 id="peer" dir="auto"></h1>
+        <small id="peernum" dir="ltr"></small>
+      </div>
       <button id="back" class="icon-btn" type="button" aria-label="رجوع">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
@@ -1574,17 +1286,53 @@ dialog strong{font-size:17px;text-align:center}
       </button>
     </div>
 
+    <div id="uploadBar" hidden>
+      <span id="upText">جارٍ الرفع...</span>
+      <div class="up-track"><div id="upFill" class="up-fill"></div></div>
+      <span id="upPct" dir="ltr">0%</span>
+    </div>
+
+    <div id="attachMenu" hidden>
+      <button id="pickImg" type="button">
+        <span class="att-ico img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+        <span>صورة</span>
+      </button>
+      <button id="pickFile" type="button">
+        <span class="att-ico doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+        <span>ملف أو مستند</span>
+      </button>
+    </div>
+
     <form id="send">
       <div class="input-pill">
         <button id="emojiBtn" type="button" aria-label="الإيموجيات">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
         </button>
-        <input id="text" placeholder="اكتب رسالة..." maxlength="2000" autocomplete="off" enterkeyhint="send">
+        <input id="text" placeholder="اكتب رسالة..." maxlength="2000" autocomplete="off">
+        <button id="attachBtn" class="pill-icon" type="button" aria-label="إرفاق صورة أو ملف">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
       </div>
-      <button id="sendBtn" type="submit" aria-label="إرسال">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6a1 1 0 0 0-1-.2L2.8 10.6a1 1 0 0 0 .1 1.9l6.8 2.4 2.4 6.8a1 1 0 0 0 .9.7h.1a1 1 0 0 0 .9-.6l7.2-17.6a1 1 0 0 0-.2-1Z"/></svg>
+      <button id="sendBtn" type="submit" aria-label="إرسال أو تسجيل صوتي">
+        <svg id="sendIcon" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M21.4 3.6a1 1 0 0 0-1-.2L2.8 10.6a1 1 0 0 0 .1 1.9l6.8 2.4 2.4 6.8a1 1 0 0 0 .9.7h.1a1 1 0 0 0 .9-.6l7.2-17.6a1 1 0 0 0-.2-1Z"/></svg>
+        <svg id="micIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
       </button>
     </form>
+
+    <div id="recBar" hidden>
+      <button id="recCancel" type="button" aria-label="إلغاء التسجيل">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      </button>
+      <span class="rec-dot"></span>
+      <span id="recTime">0:00</span>
+      <span class="rec-hint">جارٍ تسجيل رسالة صوتية...</span>
+      <button id="recSend" type="button" aria-label="إرسال التسجيل">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M21.4 3.6a1 1 0 0 0-1-.2L2.8 10.6a1 1 0 0 0 .1 1.9l6.8 2.4 2.4 6.8a1 1 0 0 0 .9.7h.1a1 1 0 0 0 .9-.6l7.2-17.6a1 1 0 0 0-.2-1Z"/></svg>
+      </button>
+    </div>
+
+    <input id="imgInput" type="file" accept="image/*" hidden>
+    <input id="fileInput" type="file" accept="*/*" hidden>
 
     <!-- لوحة الإيموجيات (نمط الواتساب) -->
     <div id="emojiPanel" hidden>
@@ -1643,6 +1391,18 @@ dialog strong{font-size:17px;text-align:center}
   </form>
 </dialog>
 
+<div id="lightbox" hidden>
+  <div class="lb-top">
+    <button id="lbClose" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <a id="lbDl" href="#" target="_blank" rel="noopener" download aria-label="تنزيل">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </a>
+  </div>
+  <img id="lbImg" alt="صورة">
+</div>
+
 <div id="toast" role="status" hidden></div>
 <div id="update" role="status" hidden><span>في تحديث جديد ✨</span><button type="button" id="doUpdate">حدّث الآن</button></div>
 
@@ -1665,6 +1425,11 @@ checkUpdate();
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {initializeFirestore,persistentLocalCache,collection,doc,getDoc,addDoc,setDoc,deleteDoc,deleteField,runTransaction,query,orderBy,limitToLast,onSnapshot,serverTimestamp,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const CLOUDINARY_CLOUD = "p45br4uj";
+const CLOUDINARY_PRESET = "naserup_upload";
+const CLOUDINARY_ENDPOINT = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`;
+const MAX_FILE_BYTES = 15 * 1024 * 1024; // 15 MB
 
 const firebaseConfig = {
   apiKey: "AIzaSyBivI1vufXt34Ddn1RMt_ZCdZhyF-D_vUM",
@@ -1759,214 +1524,7 @@ let replyTo = null;
 let rxMsgId = null;
 let emojiMode = "chat"; // "chat" | "react"
 let pressTimer = null, pressStart = null, suppressClick = false;
-const users = {}, watched = new Set(), roomWatched = new Set();
-const unreadCounts = {}, lastMsgs = {};
-const peerMeta = {}; // لتجنب عدم دقة ساعة الموبايل مقابل السيرفر
-let lastRead = {};
-let presenceTimer = null, statusTick = null, typingStopTimer = null, typingRefreshTimer = null;
-let lastTypingSentAt = 0, lastRoomReadSent = {};
-
-const loadLastRead = () => {
-  try { lastRead = JSON.parse(localStorage.getItem("naserup_last_read_" + me) || "{}"); }
-  catch { lastRead = {}; }
-};
-const saveLastRead = () => {
-  try { localStorage.setItem("naserup_last_read_" + me, JSON.stringify(lastRead)); } catch {}
-};
-const tsToMs = ts => ts?.toMillis ? ts.toMillis() : (typeof ts === "number" ? ts : 0);
-
-const syncPeerMeta = (id, u, isInitial = false) => {
-  if (!u) return;
-  const prev = peerMeta[id] || {
-    lastSeenMs: 0,
-    lastOnlineLocal: 0,
-    lastTypingAtMs: 0,
-    lastTypingLocal: 0
-  };
-  const lsMs = tsToMs(u.lastSeen);
-  if (u.online === true && lsMs > 0) {
-    if (lsMs !== prev.lastSeenMs) {
-      // في أول تحميل: نتحقق فقط لو كان الفارق الزمني معقول (أقل من دقيقتين)
-      if (!isInitial || Math.abs(Date.now() - lsMs) < 120000) {
-        prev.lastOnlineLocal = Date.now();
-      }
-      prev.lastSeenMs = lsMs;
-    }
-  } else if (u.online === false) {
-    prev.lastOnlineLocal = 0;
-    if (lsMs > 0) prev.lastSeenMs = lsMs;
-  }
-
-  const tpMs = tsToMs(u.typingAt);
-  if (u.typingTo === me) {
-    if (tpMs !== prev.lastTypingAtMs) {
-      if (!isInitial || Math.abs(Date.now() - tpMs) < 15000) {
-        prev.lastTypingLocal = Date.now();
-      }
-      prev.lastTypingAtMs = tpMs;
-    }
-  } else {
-    prev.lastTypingLocal = 0;
-    prev.lastTypingAtMs = tpMs;
-  }
-  peerMeta[id] = prev;
-};
-
-const isOnline = (u, id) => {
-  if (!u || u.online !== true) return false;
-  const meta = id ? peerMeta[id] : null;
-  if (meta?.lastOnlineLocal > 0) {
-    return (Date.now() - meta.lastOnlineLocal) < 38000;
-  }
-  const ms = tsToMs(u.lastSeen);
-  return ms > 0 && Math.abs(Date.now() - ms) < 38000;
-};
-const isTypingToMe = (u, id) => {
-  if (!u || u.typingTo !== me) return false;
-  const meta = id ? peerMeta[id] : null;
-  if (meta?.lastTypingLocal > 0) {
-    return (Date.now() - meta.lastTypingLocal) < 5500;
-  }
-  return false;
-};
-const formatLastSeen = u => {
-  const ms = tsToMs(u?.lastSeen);
-  if (!ms) return u?.num || "";
-  const d = new Date(ms);
-  const now = new Date();
-  const diff = now - d;
-  if (diff >= -10000 && diff < 60000) return "آخر ظهور الآن";
-  const time = d.toLocaleTimeString("ar-EG", {hour:"numeric", minute:"2-digit"});
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const startOfYesterday = startOfToday - 86400000;
-  if (ms >= startOfToday) return `آخر ظهور اليوم ${time}`;
-  if (ms >= startOfYesterday) return `آخر ظهور أمس ${time}`;
-  return `آخر ظهور ${d.toLocaleDateString("ar-EG", {day:"numeric", month:"short"})}`;
-};
-const formatRowTime = ms => {
-  if (!ms) return "";
-  const d = new Date(ms);
-  const now = new Date();
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const startOfYesterday = startOfToday - 86400000;
-  if (ms >= startOfToday) return d.toLocaleTimeString("ar-EG", {hour:"numeric", minute:"2-digit"});
-  if (ms >= startOfYesterday) return "أمس";
-  return d.toLocaleDateString("ar-EG", {day:"numeric", month:"short"});
-};
-
-const markRoomRead = (id, tsMs = Date.now()) => {
-  if (!id) return;
-  lastRead[id] = Math.max(lastRead[id] || 0, tsMs);
-  unreadCounts[id] = 0;
-  saveLastRead();
-  // إرسال وقت القراءة لـ Firestore ليصبح الصحين باللون الأزرق عند الطرف الآخر
-  const rId = [me, id].sort().join("_");
-  if (me && mine && rId && (tsMs > (lastRoomReadSent[rId] || 0) || Date.now() - (lastRoomReadSent[rId] || 0) > 1500)) {
-    lastRoomReadSent[rId] = Math.max(tsMs, Date.now());
-    updateDoc(doc(db, "users", me), {[`roomRead.${rId}`]: serverTimestamp()}).catch(() => {});
-  }
-};
-
-const updateTickStates = () => {
-  if (!room || !peerId) return;
-  const u = users[peerId] || {};
-  const peerReadMs = tsToMs(u.roomRead?.[room]);
-  const peerSeenMs = tsToMs(u.lastSeen);
-  const peerOnlineNow = isOnline(u, peerId);
-
-  document.querySelectorAll('.msg-row.me[data-id]').forEach(rowEl => {
-    const id = rowEl.dataset.id;
-    const m = msgCache.get(id);
-    if (!m || m._pending) return;
-    const tickEl = rowEl.querySelector('.msg-tick');
-    if (!tickEl) return;
-    const msgMs = tsToMs(m.at);
-    let state = "sent";
-    if (peerReadMs > 0 && msgMs > 0 && peerReadMs >= msgMs - 500) {
-      state = "read";
-    } else if (peerOnlineNow || (peerSeenMs > 0 && msgMs > 0 && peerSeenMs >= msgMs - 500)) {
-      state = "delivered";
-    }
-    if (tickEl.dataset.state !== state) {
-      tickEl.dataset.state = state;
-      tickEl.className = "msg-tick " + state;
-      tickEl.replaceChildren(makeTickSvg(state));
-    }
-  });
-};
-
-const makeTickSvg = state => {
-  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  s.setAttribute("viewBox", state === "sent" ? "0 0 24 24" : "0 0 26 24");
-  s.setAttribute("fill", "none");
-  s.setAttribute("stroke", "currentColor");
-  s.setAttribute("stroke-width", "2.4");
-  s.setAttribute("stroke-linecap", "round");
-  s.setAttribute("stroke-linejoin", "round");
-  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  if (state === "pending") {
-    p.setAttribute("d", "M12 8v4l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z");
-  } else if (state === "sent") {
-    p.setAttribute("d", "M19 6 8 17l-5-5");
-  } else {
-    // صحين (تم الوصول أو القراءة بالأزرق)
-    p.setAttribute("d", "M2 13l4.5 4.5L16.5 7.5M8.5 13l4.5 4.5L23.5 7.5");
-  }
-  s.append(p);
-  return s;
-};
-
-const updatePeerStatus = () => {
-  if (!peerId) return;
-  const u = users[peerId] || {};
-  const online = isOnline(u, peerId);
-  const typing = isTypingToMe(u, peerId);
-  const dot = $("peerDot");
-  const st = $("peernum");
-  if (dot) dot.hidden = !online;
-  st.classList.remove("is-typing", "is-online");
-  if (typing) {
-    st.textContent = "يكتب الآن...";
-    st.classList.add("is-typing");
-  } else if (online) {
-    st.textContent = "متصل الآن";
-    st.classList.add("is-online");
-  } else {
-    st.textContent = formatLastSeen(u);
-  }
-  updateTickStates();
-  if ($("peerProfileDlg")?.open) fillPeerProfile();
-};
-
-const sendPresence = (online = true) => {
-  if (!me || !mine) return;
-  const payload = {online, lastSeen: serverTimestamp()};
-  if (!online) payload.typingTo = "";
-  updateDoc(doc(db, "users", me), payload).catch(() => {});
-};
-
-const sendTyping = active => {
-  if (!me || !mine) return;
-  if (active && !peerId) return;
-  if (active) {
-    if (Date.now() - lastTypingSentAt < 1800) return;
-    lastTypingSentAt = Date.now();
-  } else {
-    lastTypingSentAt = 0;
-  }
-  updateDoc(doc(db, "users", me), {
-    typingTo: active ? peerId : "",
-    typingAt: serverTimestamp()
-  }).catch(() => {});
-};
-
-const stopTypingNow = () => {
-  clearTimeout(typingStopTimer);
-  clearInterval(typingRefreshTimer);
-  typingStopTimer = null;
-  typingRefreshTimer = null;
-  if (lastTypingSentAt > 0) sendTyping(false);
-};
+const users = {}, watched = new Set();
 
 const toast = msg => {
   $("toast").textContent = msg;
@@ -2010,17 +1568,11 @@ onAuthStateChanged(auth, async user => {
     return;
   }
   me = user.uid;
-  setSplashState("جاري تسجيل الدخول...", 85);
+  setSplashState("استعادة حسابك...", 85);
   try {
     const snap = await getDoc(doc(db,"users",me));
-    const userData = snap.exists() ? snap.data() : null;
-    if (userData?.name?.trim() && userData?.num) {
-      setSplashState("استعادة حسابك...", 95);
-      finishSplashAndReveal(() => start(userData));
-    } else {
-      setSplashState("جاري تسجيل الدخول...", 95);
-      finishSplashAndReveal(() => show("login"));
-    }
+    if (snap.exists()) finishSplashAndReveal(() => start(snap.data()));
+    else finishSplashAndReveal(() => show("login"));
   } catch {
     setSplashState("تعذر تحميل حسابك. تأكد من الإنترنت.", splashPct, "error");
     toast("تعذر تحميل حسابك. تأكد من اتصال الإنترنت وحاول مرة أخرى.");
@@ -2041,7 +1593,7 @@ $("login").onsubmit = async e => {
       t.set(doc(db,"users",me), {num, name});
     });
     start({num, name});
-  } catch { $("err").textContent = "ما قدرنا نديك رقم. جرب تاني، أو وصل التطبيق للحد الأقصى (500)."; }
+  } catch { $("err").textContent = "ما قدرنا نديك رقم. جرب تاني، أو ممكن العشرة اكتملوا."; }
   $("join").disabled = false;
 };
 
@@ -2049,83 +1601,24 @@ const avatar = (n, u = {}) => {
   n.style.backgroundImage = u.photo?.startsWith("data:image/") ? `url("${u.photo}")` : "";
   n.textContent = n.style.backgroundImage ? "" : (u.name || "؟")[0];
 };
-const isRegistered = () => !!(me && mine && typeof mine.name === "string" && mine.name.trim().length > 0 && mine.num);
 const show = id => {
-  if ((id === "home" || id === "chat") && !isRegistered()) id = "login";
   ["login","home","chat"].forEach(v => $(v).hidden = v !== id);
   syncThemeColor(id);
-  if ($("add")) $("add").disabled = !isRegistered();
 };
 
 /* ===== الصفحة الرئيسية ===== */
 function draw(){
   avatar($("me"), mine);
-  const validIds = ids.filter(id => users[id] && !hiddenChats.has(id));
-  const sortedIds = validIds.sort((a, b) => {
-    const ap = pinnedChats.has(a) ? 1 : 0;
-    const bp = pinnedChats.has(b) ? 1 : 0;
-    if (ap !== bp) return bp - ap;
-    return (lastMsgs[b]?.ms || 0) - (lastMsgs[a]?.ms || 0);
-  });
-  const rows = sortedIds.map(id => {
-    const u = users[id];
-    const unread = unreadCounts[id] || 0;
-    const typing = isTypingToMe(u, id);
-    const online = isOnline(u, id);
-    const lm = lastMsgs[id];
-    const isSel = selectedChats.has(id);
-    const isPin = pinnedChats.has(id);
-    const isMute = mutedChats.has(id);
-
-    const row = el("button", "row" + (unread > 0 ? " has-unread" : "") + (isSel ? " is-selected" : ""));
-    row.dataset.uid = id;
-    const avWrap = el("span", "av-wrap");
-    const av = el("span", "av");
-    avatar(av, u);
-    avWrap.append(av);
-    if (online) avWrap.append(el("span", "online-dot"));
-    if (isSel) {
-      const ck = el("span", "row-check");
-      ck.append(svgEl("M20 6 9 17l-5-5", {"stroke-width":"3"}));
-      avWrap.append(ck);
-    }
-
-    const info = el("span", "info");
-    info.append(el("b", "", u.name));
-    const sub = el("small", typing ? "is-typing" : "preview");
-    if (typing) {
-      sub.textContent = "يكتب الآن...";
-    } else if (lm?.text) {
-      sub.textContent = (lm.uid === me ? "أنت: " : "") + lm.text;
-    } else {
-      sub.textContent = online ? "متصل الآن" : (u.num || "");
-    }
-    info.append(sub);
-
-    const side = el("span", "row-side");
-    if (lm?.ms) side.append(el("span", "row-time", formatRowTime(lm.ms)));
-    const badges = el("span", "row-badges");
-    if (isPin) {
-      badges.append(svgEl("M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z", {class:"row-ico is-pin"}));
-    }
-    if (isMute) {
-      badges.append(svgEl("M13.73 21a2 2 0 0 1-3.46 0M18.63 13A17.89 17.89 0 0 1 18 8M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14M1 1l22 22", {class:"row-ico"}));
-    }
-    if (unread > 0) {
-      badges.append(el("span", "unread-badge", unread > 99 ? "99+" : String(unread)));
-    }
-    if (badges.childElementCount) {
-      side.append(badges);
-    } else if (!lm?.ms) {
-      side.append(svgEl("m15 18-6-6 6-6", {class:"chev"}));
-    }
-
+  const rows = ids.filter(id => users[id]).map(id => {
+    const row = el("button","row"), av = el("span","av"), info = el("span","info");
+    avatar(av, users[id]);
+    info.append(el("b","",users[id].name), el("small","",users[id].num));
+    const chev = svgEl("m15 18-6-6 6-6", {class:"chev"});
     row.type = "button";
-    row.append(avWrap, info, side);
-    attachHomeRowHandlers(row, id);
+    row.append(av, info, chev);
+    row.onclick = () => openRoom(id);
     return row;
   });
-  syncHomeSelBar();
   if (rows.length) {
     $("people").replaceChildren(...rows);
   } else {
@@ -2137,107 +1630,17 @@ function draw(){
   }
 }
 
-function watchRoomUnread(id){
-  if (roomWatched.has(id)) return;
-  roomWatched.add(id);
-  const rId = [me, id].sort().join("_");
-  onSnapshot(query(collection(db, "rooms", rId, "messages"), orderBy("at"), limitToLast(50)), snap => {
-    const isInitial = !roomInitDone[id];
-    let newest = null;
-    let count = 0;
-    const seen = lastRead[id] || 0;
-    for (const d of snap.docs) {
-      const m = d.data({serverTimestamps:"estimate"});
-      const ms = tsToMs(m.at);
-      if (!newest || ms >= newest.ms) newest = {text: m.text || "", uid: m.uid, ms};
-      if (m.uid === id && ms > seen) count++;
-      if (isInitial) notifiedMsgIds.add(d.id);
-    }
-    if (!isInitial) {
-      for (const ch of snap.docChanges()) {
-        if (ch.type !== "added") continue;
-        const d = ch.doc;
-        if (notifiedMsgIds.has(d.id)) continue;
-        notifiedMsgIds.add(d.id);
-        const m = d.data({serverTimestamps:"estimate"});
-        if (m.uid !== id) continue;
-        const viewingThisRoom = (room === rId && document.visibilityState === "visible");
-        if (!viewingThisRoom) {
-          showMessageNotification(id, m.text || "");
-        } else if (!mutedChats.has(id)) {
-          playInChatSound();
-        }
-      }
-    }
-    roomInitDone[id] = true;
-    if (newest) lastMsgs[id] = newest;
-    if (room === rId && document.visibilityState === "visible") {
-      markRoomRead(id, newest?.ms || Date.now());
-    } else {
-      unreadCounts[id] = count;
-    }
-    draw();
-  }, () => {});
-}
-
 function start(data){
-  if (!data?.name?.trim() || !data?.num) {
-    mine = null;
-    show("login");
-    return;
-  }
   mine = data;
-  loadLastRead();
-  loadChatPrefs();
   show("home");
   $("numTxt").textContent = "رقمك " + data.num;
   $("num").onclick = () => navigator.clipboard?.writeText(data.num).then(() => toast("نسخنا رقمك ✅")).catch(() => toast("ما قدرنا ننسخ الرقم"));
-
-  sendPresence(true);
-  clearInterval(presenceTimer);
-  presenceTimer = setInterval(() => {
-    if (document.visibilityState === "visible") sendPresence(true);
-  }, 15000);
-  clearInterval(statusTick);
-  statusTick = setInterval(() => {
-    draw();
-    updatePeerStatus();
-  }, 5000);
-  const goOffline = () => {
-    stopTypingNow();
-    sendPresence(false);
-  };
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      sendPresence(true);
-      if (peerId) markRoomRead(peerId, lastMsgs[peerId]?.ms || Date.now());
-    } else {
-      goOffline();
-    }
-  });
-  addEventListener("focus", () => {
-    if (document.visibilityState === "visible") sendPresence(true);
-  });
-  addEventListener("pagehide", goOffline);
-  addEventListener("beforeunload", goOffline);
-
   draw();
   onSnapshot(collection(db,"users",me,"contacts"), snap => {
     ids = snap.docs.map(d => d.id);
-    for (const id of ids) {
-      if (!watched.has(id)) {
-        watched.add(id);
-        let firstSnap = true;
-        onSnapshot(doc(db,"users",id), d => {
-          const data = d.data();
-          users[id] = data;
-          syncPeerMeta(id, data, firstSnap);
-          firstSnap = false;
-          draw();
-          if (peerId === id) updatePeerStatus();
-        });
-      }
-      watchRoomUnread(id);
+    for (const id of ids) if (!watched.has(id)) {
+      watched.add(id);
+      onSnapshot(doc(db,"users",id), d => { users[id] = d.data(); draw(); });
     }
     draw();
   });
@@ -2267,29 +1670,13 @@ $("profile").onclose = async () => {
   } catch { toast("ما اتحفظ. راجع قواعد Firestore"); }
 };
 
-$("add").onclick = () => {
-  if (!isRegistered()) {
-    toast("سجّل اسمك أولاً قبل إضافة أي رقم");
-    show("login");
-    return;
-  }
-  $("friend").value = "";
-  $("dlg").returnValue = "";
-  $("dlg").showModal();
-};
+$("add").onclick = () => { $("friend").value = ""; $("dlg").returnValue = ""; $("dlg").showModal(); };
 $("dlg").onclose = async () => {
   if ($("dlg").returnValue !== "ok") return;
-  if (!isRegistered()) {
-    toast("سجّل اسمك أولاً قبل إضافة أي رقم");
-    show("login");
-    return;
-  }
   const num = $("friend").value.trim();
   try {
     const id = (await getDoc(doc(db,"numbers",num))).data().uid;
     if (id === me) return toast("دا رقمك إنت");
-    hiddenChats.delete(id);
-    saveChatPrefs();
     await setDoc(doc(db,"users",me,"contacts",id), {});
     await setDoc(doc(db,"users",id,"contacts",me), {});
     toast("تمت الإضافة ✅");
@@ -2358,9 +1745,10 @@ const startReply = msgId => {
   if (!m) return;
   const isMine = m.uid === me;
   const senderName = isMine ? "أنت" : (users[peerId]?.name || "");
-  replyTo = {id: msgId, uid: m.uid, name: senderName, text: (m.text || "").slice(0, 120)};
+  const label = m.text || (m.media?.type === "image" ? "📷 صورة" : m.media?.type === "audio" ? "🎤 رسالة صوتية" : m.media?.type === "file" ? ("📎 " + (m.media.name || "ملف")) : "");
+  replyTo = {id: msgId, uid: m.uid, name: senderName, text: label.slice(0, 120)};
   $("rpName").textContent = senderName;
-  $("rpText").textContent = m.text || "";
+  $("rpText").textContent = label;
   $("replyPreview").hidden = false;
   clearSelection();
   closeEmojiPanel();
@@ -2450,46 +1838,16 @@ $("rxBar").onclick = e => {
   if (emoji && rxMsgId) toggleReaction(rxMsgId, emoji);
 };
 
-function attachPressHandlers(rowEl, msgId, isMine){
-  const bubble = rowEl.querySelector(".msg");
-  const ico = rowEl.querySelector(".swipe-ico");
-  let swipeActive = false, swipeTriggered = false, swipeLocked = false;
-  let localStart = null;
-
-  const cancelLongPress = () => {
+function attachPressHandlers(rowEl, msgId){
+  const cancel = () => {
     clearTimeout(pressTimer);
     pressTimer = null;
+    pressStart = null;
     rowEl.classList.remove("pressing");
   };
-  const resetSwipe = () => {
-    if (!swipeActive) return;
-    const shouldReply = swipeTriggered;
-    swipeActive = false;
-    swipeTriggered = false;
-    rowEl.classList.remove("swiping");
-    if (bubble) {
-      bubble.classList.add("snap-back");
-      bubble.style.transform = "";
-      setTimeout(() => bubble.classList.remove("snap-back"), 260);
-    }
-    if (ico) {
-      ico.classList.remove("ready");
-      ico.style.opacity = "0";
-      ico.style.transform = "translateY(-50%) scale(.55)";
-    }
-    if (shouldReply) {
-      suppressClick = true;
-      startReply(msgId);
-    }
-  };
-
   rowEl.addEventListener("pointerdown", e => {
     if (e.target.closest(".quote") || e.target.closest(".rx-pill")) return;
-    localStart = {x: e.clientX, y: e.clientY, id: e.pointerId};
     pressStart = {x: e.clientX, y: e.clientY};
-    swipeActive = false;
-    swipeTriggered = false;
-    swipeLocked = false;
     suppressClick = false;
     if (!selectedIds.size) {
       rowEl.classList.add("pressing");
@@ -2498,65 +1856,16 @@ function attachPressHandlers(rowEl, msgId, isMine){
         rowEl.classList.remove("pressing");
         navigator.vibrate?.(18);
         toggleSelect(msgId, rowEl, true);
-      }, 420);
+      }, 400);
     }
   });
-
   rowEl.addEventListener("pointermove", e => {
-    if (!localStart) return;
-    const dx = e.clientX - localStart.x;
-    const dy = e.clientY - localStart.y;
-    const dist = Math.hypot(dx, dy);
-
-    if (dist > 10) cancelLongPress();
-    if (selectedIds.size || swipeLocked) return;
-
-    // تحديد اتجاه السحب: رسالتي -> للشمال (dx < 0) | رسالته -> لليمين (dx > 0)
-    if (!swipeActive) {
-      if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
-        swipeLocked = true;
-        return;
-      }
-      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        const rightDir = isMine ? dx < 0 : dx > 0;
-        if (!rightDir) { swipeLocked = true; return; }
-        swipeActive = true;
-        suppressClick = true;
-        rowEl.classList.add("swiping");
-        rowEl.setPointerCapture?.(e.pointerId);
-      }
-    }
-
-    if (swipeActive && bubble) {
-      const raw = isMine ? Math.min(0, dx) : Math.max(0, dx);
-      const clamped = Math.sign(raw) * Math.min(72, Math.abs(raw) * 0.72);
-      const progress = Math.min(1, Math.abs(clamped) / 44);
-      bubble.style.transform = `translateX(${clamped}px)`;
-      if (ico) {
-        ico.style.opacity = String(progress);
-        ico.style.transform = `translateY(-50%) scale(${0.55 + progress * 0.5})`;
-      }
-      const reached = Math.abs(clamped) >= 44;
-      if (reached && !swipeTriggered) {
-        swipeTriggered = true;
-        ico?.classList.add("ready");
-        navigator.vibrate?.(16);
-      } else if (!reached && swipeTriggered) {
-        swipeTriggered = false;
-        ico?.classList.remove("ready");
-      }
-    }
+    if (!pressStart) return;
+    if (Math.hypot(e.clientX - pressStart.x, e.clientY - pressStart.y) > 10) cancel();
   });
-
-  const endHandler = () => {
-    cancelLongPress();
-    resetSwipe();
-    localStart = null;
-    pressStart = null;
-    swipeLocked = false;
-  };
-  rowEl.addEventListener("pointerup", endHandler);
-  rowEl.addEventListener("pointercancel", endHandler);
+  rowEl.addEventListener("pointerup", cancel);
+  rowEl.addEventListener("pointercancel", cancel);
+  rowEl.addEventListener("pointerleave", cancel);
   rowEl.addEventListener("contextmenu", e => e.preventDefault());
   rowEl.addEventListener("click", e => {
     if (e.target.closest(".quote") || e.target.closest(".rx-pill")) return;
@@ -2570,17 +1879,19 @@ function openRoom(id){
   clearSelection();
   clearReply();
   closeEmojiPanel();
+  closeAttachMenu();
+  stopRecording(false);
+  activeAudio?.pause();
+  activeAudio = null;
   peerId = id;
   room = [me,id].sort().join("_");
   avatar($("peerav"), users[id]);
   $("peer").textContent = users[id].name;
-  updatePeerStatus();
-  markRoomRead(id, lastMsgs[id]?.ms || Date.now());
-  draw();
+  $("peernum").textContent = users[id].num || "";
   $("list").textContent = "";
   $("text").value = "";
   msgCache.clear();
-  ensureBackGuard();
+  history.pushState(null, "", "#chat");
   show("chat");
 
   stop = onSnapshot(query(messages(), orderBy("at"), limitToLast(120)), snap => {
@@ -2609,34 +1920,46 @@ function openRoom(id){
         q.onclick = e => { e.stopPropagation(); scrollToMessage(m.reply.id); };
         bubble.append(q);
       }
-      bubble.append(el("div","msg-text", m.text || ""));
+      if (m.media?.url?.startsWith("https://")) {
+        if (!m.text) bubble.classList.add("media-only");
+        if (m.media.type === "image") {
+          const im = el("img","msg-img");
+          im.loading = "lazy";
+          im.alt = m.media.name || "صورة";
+          const thumb = m.media.url.includes("/upload/") ? m.media.url.replace("/upload/", "/upload/f_auto,q_auto,w_640/") : m.media.url;
+          im.src = thumb;
+          im.onclick = e => { if (selectedIds.size) return; e.stopPropagation(); openLightbox(m.media.url, m.media.name || "image.jpg"); };
+          bubble.append(im);
+        } else if (m.media.type === "audio") {
+          bubble.append(buildAudioCard(m.media.url, m.media.duration || 0));
+        } else if (m.media.type === "file") {
+          const a = el("a","file-card");
+          a.href = m.media.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.download = m.media.name || "file";
+          a.onclick = e => { if (selectedIds.size) e.preventDefault(); else e.stopPropagation(); };
+          const ext = (m.media.name || "FILE").split(".").pop().slice(0, 4).toUpperCase();
+          const info = el("div","file-info");
+          info.append(el("b","",m.media.name || "ملف"), el("small","",formatBytes(m.media.size || 0)));
+          a.append(el("span","file-ext",ext), info, svgEl("M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3", {class:"file-dl"}));
+          bubble.append(a);
+        }
+      }
+      if (m.text) bubble.append(el("div","msg-text", m.text));
 
       const foot = el("div","msg-foot");
       const time = date.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
       foot.append(el("span","",time));
       if (isMine) {
-        m._pending = d.metadata.hasPendingWrites;
-        const peerObj = users[peerId] || {};
-        const msgMs = tsToMs(m.at);
-        const peerReadMs = tsToMs(peerObj.roomRead?.[room]);
-        const peerSeenMs = tsToMs(peerObj.lastSeen);
-        let tickState = "sent";
         if (d.metadata.hasPendingWrites) {
-          tickState = "pending";
-        } else if (peerReadMs > 0 && msgMs > 0 && peerReadMs >= msgMs - 500) {
-          tickState = "read";
-        } else if (isOnline(peerObj, peerId) || (peerSeenMs > 0 && msgMs > 0 && peerSeenMs >= msgMs - 500)) {
-          tickState = "delivered";
+          foot.append(svgEl("M12 8v4l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"));
+        } else {
+          foot.append(svgEl("M18 6 7 17l-5-5"));
         }
-        const tick = el("span", "msg-tick " + tickState);
-        tick.dataset.state = tickState;
-        tick.append(makeTickSvg(tickState));
-        foot.append(tick);
       }
       bubble.append(foot);
-      const swipeIco = el("span", "swipe-ico");
-      swipeIco.append(svgEl("M9 17 4 12l5-5M4 12h11a5 5 0 0 1 5 5v1"));
-      row.append(swipeIco, bubble);
+      row.append(bubble);
 
       // عرض التفاعلات (إن وُجدت)
       if (m.reactions && typeof m.reactions === "object") {
@@ -2661,7 +1984,7 @@ function openRoom(id){
         }
       }
 
-      attachPressHandlers(row, d.id, isMine);
+      attachPressHandlers(row, d.id);
       items.push(row);
     }
 
@@ -2671,9 +1994,6 @@ function openRoom(id){
       items.push(box);
     }
     list.replaceChildren(...items);
-    let newestMs = 0;
-    for (const m of msgCache.values()) newestMs = Math.max(newestMs, tsToMs(m.at));
-    if (newestMs && document.visibilityState === "visible") markRoomRead(peerId, newestMs);
     if (isFirst || nearBottom) list.scrollTop = list.scrollHeight;
     updateJumpBtn();
   });
@@ -2686,88 +2006,278 @@ const updateJumpBtn = () => {
 $("list").addEventListener("scroll", updateJumpBtn, {passive:true});
 $("jumpBottom").onclick = () => $("list").scrollTo({top:$("list").scrollHeight, behavior:"smooth"});
 
-/* ===== إدارة زر الرجوع في الهاتف (خطوة واحدة للخلف بدون خروج مفاجئ) ===== */
-let guardInstalled = false, lastBackAt = 0, allowExitOnce = false;
-const ensureBackGuard = () => {
-  try {
-    if (!guardInstalled) {
-      history.replaceState({naserGuard: true}, "");
-      history.pushState({naserApp: true}, "");
-      guardInstalled = true;
-    } else if (!history.state?.naserApp) {
-      history.pushState({naserApp: true}, "");
-    }
-  } catch {}
-};
-
-const closeChatToHome = () => {
+$("back").onclick = () => history.back();
+addEventListener("popstate", () => {
   clearSelection();
   clearReply();
   closeEmojiPanel();
-  stopTypingNow();
+  closeAttachMenu();
+  stopRecording(false);
+  activeAudio?.pause();
+  activeAudio = null;
   stop?.();
   room = "";
   peerId = "";
   show("home");
-  draw();
-};
-
-const handleBackStep = () => {
-  if ($("delDlg")?.open) { $("delDlg").close(); return true; }
-  if (!$("rxBar").hidden) { hideRxBar(); return true; }
-  if ($("peerProfileDlg")?.open) { $("peerProfileDlg").close(); return true; }
-  if ($("profile")?.open) { $("profile").close(); return true; }
-  if ($("dlg")?.open) { $("dlg").close(); return true; }
-  if (!$("emojiPanel").hidden) { closeEmojiPanel(); return true; }
-  if (selectedIds.size > 0) { clearSelection(); return true; }
-  if ($("delChatDlg")?.open) { $("delChatDlg").close(); return true; }
-  if (selectedChats.size > 0) { clearHomeSelection(); return true; }
-  if (!$("chat").hidden) { closeChatToHome(); return true; }
-  return false;
-};
-
-$("back").onclick = () => {
-  closeChatToHome();
-};
-
-// تفعيل حارس الرجوع بمجرد أول تفاعل/تحميل
-ensureBackGuard();
-addEventListener("popstate", () => {
-  if (allowExitOnce) { allowExitOnce = false; return; }
-  if (handleBackStep()) {
-    ensureBackGuard();
-    return;
-  }
-  const now = Date.now();
-  if (now - lastBackAt < 2000) {
-    allowExitOnce = true;
-    history.back();
-  } else {
-    lastBackAt = now;
-    toast("اضغط رجوع مرة ثانية للخروج");
-    ensureBackGuard();
-  }
 });
 
-// منع زر الإرسال من سحب التركيز (Focus) وإغلاق الكيبورد على أندرويد وآيفون
-["pointerdown", "mousedown"].forEach(ev => {
-  $("sendBtn").addEventListener(ev, e => e.preventDefault());
-});
+const syncSendMic = () => {
+  const hasText = !!$("text").value.trim();
+  $("sendIcon").hidden = !hasText;
+  $("micIcon").hidden = hasText;
+};
+$("text").addEventListener("input", syncSendMic);
+syncSendMic();
 
 $("send").onsubmit = e => {
   e.preventDefault();
   const text = $("text").value.trim();
-  if (!text || !room) return;
-  const keepKeyboard = $("emojiPanel").hidden;
+  if (!room) return;
+  if (!text) {
+    startRecording();
+    return;
+  }
   const payload = {uid: me, text, at: serverTimestamp()};
   if (replyTo) payload.reply = replyTo;
-  stopTypingNow();
   $("text").value = "";
+  syncSendMic();
   clearReply();
-  if (keepKeyboard) $("text").focus({preventScroll: true});
   addDoc(messages(), payload).catch(() => toast("الرسالة ما اترسلت"));
   requestAnimationFrame(() => { $("list").scrollTop = $("list").scrollHeight; });
 };
+
+/* ===== رفع الصور والملفات والرسائل الصوتية عبر Cloudinary ===== */
+const formatBytes = b => {
+  if (!b) return "ملف";
+  if (b < 1024) return b + " B";
+  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+  return (b / (1024 * 1024)).toFixed(1) + " MB";
+};
+const formatDur = sec => {
+  const s = Math.max(0, Math.round(sec || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+const showUpload = (label, pct) => {
+  $("uploadBar").hidden = false;
+  $("upText").textContent = label;
+  $("upPct").textContent = pct + "%";
+  $("upFill").style.width = pct + "%";
+};
+const hideUpload = () => { $("uploadBar").hidden = true; };
+
+function uploadToCloudinary(blob, filename, label){
+  return new Promise((resolve, reject) => {
+    const fd = new FormData();
+    fd.append("file", blob, filename);
+    fd.append("upload_preset", CLOUDINARY_PRESET);
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", CLOUDINARY_ENDPOINT);
+    xhr.upload.onprogress = e => {
+      if (e.lengthComputable) showUpload(label, Math.min(99, Math.round((e.loaded / e.total) * 100)));
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try { resolve(JSON.parse(xhr.responseText)); } catch { reject(new Error("bad_json")); }
+      } else {
+        reject(new Error("upload_failed_" + xhr.status));
+      }
+    };
+    xhr.onerror = () => reject(new Error("network"));
+    showUpload(label, 2);
+    xhr.send(fd);
+  });
+}
+
+async function compressImage(file){
+  const bmp = await createImageBitmap(file);
+  const maxDim = 1600;
+  let {width: w, height: h} = bmp;
+  if (w > maxDim || h > maxDim) {
+    const scale = maxDim / Math.max(w, h);
+    w = Math.round(w * scale);
+    h = Math.round(h * scale);
+  }
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  c.getContext("2d").drawImage(bmp, 0, 0, w, h);
+  return new Promise(res => c.toBlob(b => res(b || file), "image/jpeg", 0.82));
+}
+
+async function sendMediaMessage(type, blob, filename, extra = {}){
+  if (!room) return;
+  const label = type === "image" ? "جارٍ رفع الصورة..." : type === "audio" ? "جارٍ رفع التسجيل..." : "جارٍ رفع الملف...";
+  try {
+    const data = await uploadToCloudinary(blob, filename, label);
+    hideUpload();
+    const caption = type === "audio" ? "" : $("text").value.trim();
+    const payload = {
+      uid: me,
+      text: caption,
+      media: {
+        type,
+        url: data.secure_url,
+        name: filename,
+        size: blob.size || data.bytes || 0,
+        ...extra
+      },
+      at: serverTimestamp()
+    };
+    if (replyTo) payload.reply = replyTo;
+    if (caption) { $("text").value = ""; syncSendMic(); }
+    clearReply();
+    await addDoc(messages(), payload);
+    requestAnimationFrame(() => { $("list").scrollTop = $("list").scrollHeight; });
+  } catch {
+    hideUpload();
+    toast("تعذر رفع الملف. تأكد من الإنترنت ومن حفظ إعداد Unsigned في Cloudinary.");
+  }
+}
+
+const closeAttachMenu = () => {
+  $("attachMenu").hidden = true;
+  $("attachBtn").classList.remove("active");
+};
+$("attachBtn").onclick = () => {
+  closeEmojiPanel();
+  const willOpen = $("attachMenu").hidden;
+  $("attachMenu").hidden = !willOpen;
+  $("attachBtn").classList.toggle("active", willOpen);
+};
+$("pickImg").onclick = () => { closeAttachMenu(); $("imgInput").value = ""; $("imgInput").click(); };
+$("pickFile").onclick = () => { closeAttachMenu(); $("fileInput").value = ""; $("fileInput").click(); };
+$("text").addEventListener("focus", closeAttachMenu);
+
+$("imgInput").onchange = async () => {
+  const f = $("imgInput").files?.[0];
+  if (!f) return;
+  try {
+    const compressed = await compressImage(f);
+    const outName = (f.name || "photo").replace(/\.[^.]+$/, "") + ".jpg";
+    await sendMediaMessage("image", compressed, outName);
+  } catch {
+    await sendMediaMessage("image", f, f.name || "photo.jpg");
+  }
+};
+$("fileInput").onchange = async () => {
+  const f = $("fileInput").files?.[0];
+  if (!f) return;
+  if (f.size > MAX_FILE_BYTES) return toast("حجم الملف أكبر من الحد المسموح (15 ميجابايت)");
+  await sendMediaMessage("file", f, f.name || "file");
+};
+
+/* ===== تسجيل الرسائل الصوتية ===== */
+let mediaRec = null, recStream = null, recChunks = [], recTimer = null, recStart = 0, recShouldSend = false;
+
+async function startRecording(){
+  if (mediaRec) return;
+  closeAttachMenu();
+  closeEmojiPanel();
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    return toast("متصفحك ما بيدعم تسجيل الصوت");
+  }
+  try {
+    recStream = await navigator.mediaDevices.getUserMedia({audio: true});
+  } catch {
+    return toast("اسمح للتطبيق باستخدام المايكروفون عشان تسجل صوت");
+  }
+  const preferred = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+  const mimeType = preferred.find(t => MediaRecorder.isTypeSupported?.(t)) || "";
+  recChunks = [];
+  recShouldSend = false;
+  mediaRec = mimeType ? new MediaRecorder(recStream, {mimeType}) : new MediaRecorder(recStream);
+  mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+  mediaRec.onstop = async () => {
+    const dur = (Date.now() - recStart) / 1000;
+    const type = mediaRec?.mimeType || "audio/webm";
+    const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+    const shouldSend = recShouldSend && dur >= 0.8 && recChunks.length > 0;
+    const blob = shouldSend ? new Blob(recChunks, {type}) : null;
+    recStream?.getTracks().forEach(t => t.stop());
+    recStream = null; mediaRec = null; recChunks = [];
+    clearInterval(recTimer); recTimer = null;
+    $("recBar").hidden = true;
+    $("send").hidden = false;
+    if (blob) await sendMediaMessage("audio", blob, `voice_${Date.now()}.${ext}`, {duration: Math.round(dur)});
+    else if (recShouldSend && dur < 0.8) toast("التسجيل قصير جداً");
+  };
+  recStart = Date.now();
+  $("recTime").textContent = "0:00";
+  $("send").hidden = true;
+  $("recBar").hidden = false;
+  recTimer = setInterval(() => {
+    $("recTime").textContent = formatDur((Date.now() - recStart) / 1000);
+  }, 250);
+  mediaRec.start();
+}
+
+function stopRecording(sendIt){
+  if (!mediaRec) return;
+  recShouldSend = !!sendIt;
+  if (mediaRec.state !== "inactive") mediaRec.stop();
+}
+$("recCancel").onclick = () => stopRecording(false);
+$("recSend").onclick = () => stopRecording(true);
+
+/* ===== مشغّل صوت أنيق داخل الرسالة ===== */
+let activeAudio = null;
+function buildAudioCard(url, initDur){
+  const wrap = el("div","audio-card");
+  const playBtn = el("button","aud-play");
+  playBtn.type = "button";
+  const icoPlay = () => svgEl("M5 3l14 9-14 9V3z", {fill:"currentColor",stroke:"none"});
+  const icoPause = () => svgEl("M6 4h4v16H6zM14 4h4v16h-4z", {fill:"currentColor",stroke:"none"});
+  playBtn.append(icoPlay());
+
+  const body = el("div","aud-body");
+  const range = el("input","aud-range");
+  range.type = "range"; range.min = "0"; range.max = "100"; range.value = "0";
+  const durEl = el("span","aud-dur", formatDur(initDur));
+  body.append(range, durEl);
+  wrap.append(playBtn, body);
+
+  const audio = new Audio(url);
+  audio.preload = "metadata";
+  audio.onloadedmetadata = () => { if (isFinite(audio.duration) && audio.duration > 0) durEl.textContent = formatDur(audio.duration); };
+  audio.ontimeupdate = () => {
+    if (isFinite(audio.duration) && audio.duration > 0) {
+      range.value = String((audio.currentTime / audio.duration) * 100);
+      durEl.textContent = formatDur(audio.currentTime);
+    }
+  };
+  audio.onended = () => {
+    range.value = "0";
+    durEl.textContent = formatDur(audio.duration || initDur);
+    playBtn.replaceChildren(icoPlay());
+    if (activeAudio === audio) activeAudio = null;
+  };
+  audio.onpause = () => playBtn.replaceChildren(icoPlay());
+  audio.onplay = () => playBtn.replaceChildren(icoPause());
+
+  playBtn.onclick = e => {
+    e.stopPropagation();
+    if (selectedIds.size) return;
+    if (activeAudio && activeAudio !== audio) activeAudio.pause();
+    if (audio.paused) { activeAudio = audio; audio.play().catch(() => toast("تعذر تشغيل التسجيل")); }
+    else audio.pause();
+  };
+  range.onclick = e => e.stopPropagation();
+  range.oninput = e => {
+    e.stopPropagation();
+    if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (Number(range.value) / 100) * audio.duration;
+  };
+  return wrap;
+}
+
+/* ===== عارض الصور بملء الشاشة ===== */
+function openLightbox(url, name){
+  $("lbImg").src = url;
+  $("lbDl").href = url;
+  $("lbDl").download = name;
+  $("lightbox").hidden = false;
+}
+$("lbClose").onclick = () => { $("lightbox").hidden = true; $("lbImg").src = ""; };
+$("lightbox").onclick = e => { if (e.target === $("lightbox")) { $("lightbox").hidden = true; $("lbImg").src = ""; } };
 
 /* ===== لوحة الإيموجيات (نمط الواتساب) ===== */
 const EMOJI_CATS = [
@@ -2837,6 +2347,7 @@ function renderEmojiGrid(){
       inp.value = inp.value.slice(0, start) + em + inp.value.slice(end);
       const pos = start + em.length;
       inp.setSelectionRange?.(pos, pos);
+      syncSendMic();
     };
     return b;
   }));
@@ -2869,21 +2380,6 @@ $("emojiBtn").onclick = () => {
   else { closeEmojiPanel(); $("text").focus(); }
 };
 $("text").addEventListener("focus", () => { if (!$("emojiPanel").hidden) closeEmojiPanel(); });
-$("text").addEventListener("input", () => {
-  if (!room || !peerId) return;
-  if ($("text").value.trim()) {
-    sendTyping(true);
-    if (!typingRefreshTimer) {
-      typingRefreshTimer = setInterval(() => {
-        if ($("text").value.trim() && room && peerId) sendTyping(true);
-      }, 2400);
-    }
-    clearTimeout(typingStopTimer);
-    typingStopTimer = setTimeout(() => stopTypingNow(), 2200);
-  } else {
-    stopTypingNow();
-  }
-});
 $("emSearch").addEventListener("input", renderEmojiGrid);
 $("emBack").onclick = () => {
   const inp = $("text");
@@ -2891,483 +2387,17 @@ $("emBack").onclick = () => {
   const chars = [...inp.value];
   chars.pop();
   inp.value = chars.join("");
+  syncSendMic();
 };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
-    if (!$("rxBar").hidden) hideRxBar();
+    if (!$("lightbox").hidden) { $("lightbox").hidden = true; $("lbImg").src = ""; }
+    else if (!$("attachMenu").hidden) closeAttachMenu();
+    else if (!$("rxBar").hidden) hideRxBar();
     else if (!$("emojiPanel").hidden) closeEmojiPanel();
     else if (selectedIds.size) clearSelection();
   }
 });
-
-/* ===== عرض الملف الشخصي للطرف الآخر داخل المحادثة ===== */
-const fillPeerProfile = () => {
-  if (!peerId) return;
-  const u = users[peerId] || {};
-  const online = isOnline(u, peerId);
-  const typing = isTypingToMe(u, peerId);
-  avatar($("ppAv"), u);
-  $("ppDot").hidden = !online;
-  $("ppName").textContent = u.name || "بدون اسم";
-  $("ppNum").textContent = u.num || "—";
-  const st = $("ppStatus");
-  st.classList.remove("is-online", "is-typing");
-  let stateText = "";
-  if (typing) {
-    stateText = "يكتب الآن...";
-    st.classList.add("is-typing");
-  } else if (online) {
-    stateText = "متصل الآن";
-    st.classList.add("is-online");
-  } else {
-    stateText = formatLastSeen(u) || "غير متصل";
-  }
-  st.textContent = stateText;
-  $("ppStateText").textContent = stateText;
-  $("ppMsgCount").textContent = `${msgCache.size} رسالة`;
-};
-$("peerOpen").onclick = () => {
-  if (!peerId) return;
-  fillPeerProfile();
-  $("peerProfileDlg").showModal();
-};
-$("peerDlgClose").onclick = () => $("peerProfileDlg").close();
-$("ppDone").onclick = () => $("peerProfileDlg").close();
-$("peerProfileDlg").addEventListener("click", e => {
-  if (e.target === $("peerProfileDlg")) $("peerProfileDlg").close();
-});
-$("ppCopy").onclick = () => {
-  const num = users[peerId]?.num;
-  if (!num) return;
-  navigator.clipboard?.writeText(num)
-    .then(() => toast("تم نسخ الرقم ✅"))
-    .catch(() => toast("ما قدرنا ننسخ الرقم"));
-};
-
-/* ===== نظام إشعارات الرسائل (أثناء الفتح والخلفية) ===== */
-const NOTIF_KEY = "naserup_notif_enabled";
-const roomInitDone = {};
-const notifiedMsgIds = new Set();
-let inNotifTimer = null, inNotifPeerId = "", audioCtx = null;
-
-const isNotifSupported = () => typeof window !== "undefined" && "Notification" in window;
-const getNotifEnabled = () => {
-  try { return localStorage.getItem(NOTIF_KEY) !== "0"; } catch { return true; }
-};
-const setNotifEnabled = val => {
-  try { localStorage.setItem(NOTIF_KEY, val ? "1" : "0"); } catch {}
-  syncNotifBtn();
-};
-const syncNotifBtn = () => {
-  const b = $("notifBtn");
-  if (!b) return;
-  b.classList.remove("is-on", "is-muted");
-  if (!isNotifSupported()) {
-    b.hidden = true;
-    return;
-  }
-  const perm = Notification.permission;
-  const on = perm === "granted" && getNotifEnabled();
-  if (on) {
-    b.classList.add("is-on");
-    b.title = "الإشعارات مفعّلة (اضغط للكتم)";
-  } else if (perm === "granted" || perm === "denied") {
-    b.classList.add("is-muted");
-    b.title = perm === "denied" ? "الإشعارات محظورة من المتصفح" : "الإشعارات مكتومة (اضغط للتفعيل)";
-  } else {
-    b.title = "اضغط لتفعيل إشعارات الرسائل";
-  }
-};
-
-const unlockAudio = () => {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-    // تشغيل إطار صامت لفتح قيود الصوت على أندرويد وiOS
-    const buf = audioCtx.createBuffer(1, 1, 22050);
-    const src = audioCtx.createBufferSource();
-    src.buffer = buf;
-    src.connect(audioCtx.destination);
-    src.start(0);
-  } catch {}
-};
-["pointerdown", "touchstart", "click", "keydown"].forEach(ev =>
-  document.addEventListener(ev, unlockAudio, {passive:true, once:true})
-);
-
-const ensureAudioCtx = () => {
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return null;
-  if (!audioCtx) audioCtx = new AC();
-  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-  return audioCtx;
-};
-
-// 1) نغمة إشعار احترافية (خارج المحادثة أو في الخلفية) — رنّة زجاجية دافئة (F5 -> C6)
-const playNotifSound = () => {
-  try {
-    const ctx = ensureAudioCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-
-    const bell = (freq, start, dur, peak, overtoneRatio = 2, overtonePeak = 0.06) => {
-      // النغمة الأساسية
-      const o1 = ctx.createOscillator();
-      const g1 = ctx.createGain();
-      o1.type = "sine";
-      o1.frequency.setValueAtTime(freq, now + start);
-      g1.gain.setValueAtTime(0.0001, now + start);
-      g1.gain.linearRampToValueAtTime(peak, now + start + 0.012);
-      g1.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
-      o1.connect(g1).connect(ctx.destination);
-      o1.start(now + start);
-      o1.stop(now + start + dur + 0.03);
-
-      // توافقية زجاجية ناعمة تعطي فخامة ووضوح على سماعة الهاتف
-      const o2 = ctx.createOscillator();
-      const g2 = ctx.createGain();
-      o2.type = "triangle";
-      o2.frequency.setValueAtTime(freq * overtoneRatio, now + start);
-      g2.gain.setValueAtTime(0.0001, now + start);
-      g2.gain.linearRampToValueAtTime(overtonePeak, now + start + 0.008);
-      g2.gain.exponentialRampToValueAtTime(0.0001, now + start + dur * 0.65);
-      o2.connect(g2).connect(ctx.destination);
-      o2.start(now + start);
-      o2.stop(now + start + dur * 0.7);
-    };
-
-    bell(698.46, 0.00, 0.28, 0.30, 2, 0.07);  // F5
-    bell(1046.50, 0.10, 0.42, 0.36, 2, 0.09); // C6
-    bell(1318.51, 0.10, 0.32, 0.11, 2, 0.03); // E6 (لمسة دفء)
-  } catch {}
-};
-
-// 2) صوت خفيف ولطيف جداً (داخل نفس المحادثة) — فقاعة ناعمة (Bubble Pop)
-const playInChatSound = () => {
-  try {
-    if (!getNotifEnabled()) return;
-    const ctx = ensureAudioCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.type = "sine";
-    o.frequency.setValueAtTime(520, now);
-    o.frequency.exponentialRampToValueAtTime(920, now + 0.055);
-    o.frequency.exponentialRampToValueAtTime(760, now + 0.12);
-
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.24, now + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
-
-    o.connect(g).connect(ctx.destination);
-    o.start(now);
-    o.stop(now + 0.15);
-  } catch {}
-};
-
-const showInAppBanner = (id, name, text) => {
-  const b = $("inAppNotif");
-  if (!b) return;
-  inNotifPeerId = id;
-  avatar($("inNotifAv"), users[id] || {name});
-  $("inNotifName").textContent = name;
-  $("inNotifText").textContent = text;
-  b.hidden = false;
-  clearTimeout(inNotifTimer);
-  inNotifTimer = setTimeout(() => { b.hidden = true; }, 4200);
-};
-
-$("inAppNotif").onclick = () => {
-  $("inAppNotif").hidden = true;
-  clearTimeout(inNotifTimer);
-  if (inNotifPeerId && users[inNotifPeerId]) openRoom(inNotifPeerId);
-};
-
-const showMessageNotification = async (senderId, text) => {
-  if (!getNotifEnabled() || mutedChats.has(senderId)) return;
-  const sender = users[senderId] || {};
-  const name = sender.name || "رسالة جديدة";
-  const body = (text || "رسالة جديدة").slice(0, 140);
-
-  playNotifSound();
-  navigator.vibrate?.([40, 50, 40]);
-
-  const isVisible = document.visibilityState === "visible";
-  // داخل التطبيق (لكن في محادثة أخرى أو الشاشة الرئيسية)
-  if (isVisible) {
-    showInAppBanner(senderId, name, body);
-    return;
-  }
-
-  // التطبيق في الخلفية / تبويب غير نشط
-  if (!isNotifSupported() || Notification.permission !== "granted") return;
-  const opts = {
-    body,
-    icon: "icon-192.png?v=2",
-    badge: "favicon.png?v=2",
-    tag: "naserup_" + senderId,
-    renotify: true,
-    dir: "rtl",
-    lang: "ar"
-  };
-  try {
-    const reg = await navigator.serviceWorker?.getRegistration?.();
-    if (reg?.showNotification) {
-      await reg.showNotification(name, opts);
-      return;
-    }
-  } catch {}
-  try {
-    const n = new Notification(name, opts);
-    n.onclick = () => {
-      try { window.focus(); } catch {}
-      if (users[senderId]) openRoom(senderId);
-      n.close();
-    };
-  } catch {}
-};
-
-$("notifBtn").onclick = async () => {
-  if (!isNotifSupported()) return toast("متصفحك لا يدعم الإشعارات");
-  if (Notification.permission === "default") {
-    try {
-      const res = await Notification.requestPermission();
-      if (res === "granted") {
-        setNotifEnabled(true);
-        playNotifSound();
-        toast("تم تفعيل إشعارات الرسائل 🔔");
-      } else {
-        toast("لم يتم منح إذن الإشعارات");
-      }
-    } catch {
-      toast("تعذر تفعيل الإشعارات");
-    }
-    syncNotifBtn();
-    return;
-  }
-  if (Notification.permission === "denied") {
-    return toast("الإشعارات محظورة. فعّلها من إعدادات المتصفح.");
-  }
-  const next = !getNotifEnabled();
-  setNotifEnabled(next);
-  if (next) playNotifSound();
-  toast(next ? "تم تشغيل الإشعارات 🔔" : "تم كتم الإشعارات 🔕");
-};
-syncNotifBtn();
-
-/* ===== تحسينات ccc لتجربة الموبايل ===== */
-if (window.visualViewport) {
-  let prevH = window.visualViewport.height;
-  window.visualViewport.addEventListener("resize", () => {
-    const h = window.visualViewport.height;
-    const list = $("list");
-    if (!$("chat").hidden && list && h < prevH) {
-      const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 220;
-      if (nearBottom) requestAnimationFrame(() => { list.scrollTop = list.scrollHeight; });
-    }
-    prevH = h;
-  });
-}
-addEventListener("offline", () => {
-  toast("انقطع الاتصال بالإنترنت");
-});
-addEventListener("online", () => {
-  if (me && mine) sendPresence(true);
-  toast("عاد الاتصال بالإنترنت ✅");
-});
-
-/* ===== إدارة تحديد المحادثات المتعدد من الخارج ===== */
-const selectedChats = new Set();
-let pinnedChats = new Set(), mutedChats = new Set(), hiddenChats = new Set();
-let homePressTimer = null, homePressStart = null, suppressHomeClick = false;
-
-const loadChatPrefs = () => {
-  try {
-    pinnedChats = new Set(JSON.parse(localStorage.getItem("naserup_pinned_" + me) || "[]"));
-    mutedChats = new Set(JSON.parse(localStorage.getItem("naserup_muted_" + me) || "[]"));
-    hiddenChats = new Set(JSON.parse(localStorage.getItem("naserup_hidden_" + me) || "[]"));
-  } catch {}
-};
-const saveChatPrefs = () => {
-  try {
-    localStorage.setItem("naserup_pinned_" + me, JSON.stringify([...pinnedChats]));
-    localStorage.setItem("naserup_muted_" + me, JSON.stringify([...mutedChats]));
-    localStorage.setItem("naserup_hidden_" + me, JSON.stringify([...hiddenChats]));
-  } catch {}
-};
-const clearHomeSelection = () => {
-  selectedChats.clear();
-  syncHomeSelBar();
-  draw();
-};
-const syncHomeSelBar = () => {
-  const active = selectedChats.size > 0;
-  if ($("homeBar")) $("homeBar").hidden = active;
-  if ($("homeSelBar")) $("homeSelBar").hidden = !active;
-  if ($("hsCount")) $("hsCount").textContent = String(selectedChats.size);
-};
-const toggleChatSelect = id => {
-  if (selectedChats.has(id)) selectedChats.delete(id);
-  else selectedChats.add(id);
-  draw();
-};
-
-const attachHomeRowHandlers = (row, id) => {
-  const cancel = () => {
-    clearTimeout(homePressTimer);
-    homePressTimer = null;
-    homePressStart = null;
-    row.classList.remove("pressing");
-  };
-  row.addEventListener("pointerdown", e => {
-    homePressStart = {x: e.clientX, y: e.clientY};
-    suppressHomeClick = false;
-    if (!selectedChats.size) {
-      row.classList.add("pressing");
-      homePressTimer = setTimeout(() => {
-        suppressHomeClick = true;
-        row.classList.remove("pressing");
-        navigator.vibrate?.(18);
-        toggleChatSelect(id);
-      }, 420);
-    }
-  });
-  row.addEventListener("pointermove", e => {
-    if (!homePressStart) return;
-    if (Math.hypot(e.clientX - homePressStart.x, e.clientY - homePressStart.y) > 10) cancel();
-  });
-  row.addEventListener("pointerup", cancel);
-  row.addEventListener("pointercancel", cancel);
-  row.addEventListener("pointerleave", cancel);
-  row.addEventListener("contextmenu", e => e.preventDefault());
-  row.addEventListener("click", () => {
-    if (suppressHomeClick) { suppressHomeClick = false; return; }
-    if (selectedChats.size > 0) toggleChatSelect(id);
-    else openRoom(id);
-  });
-};
-
-$("hsClose").onclick = clearHomeSelection;
-$("hsAll").onclick = () => {
-  const visible = ids.filter(id => users[id] && !hiddenChats.has(id));
-  if (selectedChats.size === visible.length) selectedChats.clear();
-  else visible.forEach(id => selectedChats.add(id));
-  draw();
-};
-$("hsPin").onclick = () => {
-  if (!selectedChats.size) return;
-  const allPinned = [...selectedChats].every(id => pinnedChats.has(id));
-  selectedChats.forEach(id => {
-    if (allPinned) pinnedChats.delete(id);
-    else pinnedChats.add(id);
-  });
-  saveChatPrefs();
-  toast(allPinned ? "تم إلغاء التثبيت" : "تم تثبيت المحادثات المحددة 📌");
-  clearHomeSelection();
-};
-$("hsMute").onclick = () => {
-  if (!selectedChats.size) return;
-  const allMuted = [...selectedChats].every(id => mutedChats.has(id));
-  selectedChats.forEach(id => {
-    if (allMuted) mutedChats.delete(id);
-    else mutedChats.add(id);
-  });
-  saveChatPrefs();
-  toast(allMuted ? "تم تشغيل إشعارات المحادثات 🔔" : "تم كتم المحادثات المحددة 🔕");
-  clearHomeSelection();
-};
-$("hsRead").onclick = () => {
-  if (!selectedChats.size) return;
-  selectedChats.forEach(id => markRoomRead(id, lastMsgs[id]?.ms || Date.now()));
-  toast("تم التحديد كمقروءة ✅");
-  clearHomeSelection();
-};
-$("hsDel").onclick = () => {
-  if (!selectedChats.size) return;
-  $("delChatTitle").textContent = selectedChats.size === 1 ? "حذف هذه المحادثة؟" : `حذف ${selectedChats.size} محادثات؟`;
-  $("delChatDlg").showModal();
-};
-$("delChatCancel").onclick = () => $("delChatDlg").close();
-$("delChatDlg").addEventListener("click", e => {
-  if (e.target === $("delChatDlg")) $("delChatDlg").close();
-});
-$("delChatOk").onclick = async () => {
-  $("delChatDlg").close();
-  const list = [...selectedChats];
-  clearHomeSelection();
-  let removedServer = 0;
-  for (const id of list) {
-    pinnedChats.delete(id);
-    mutedChats.delete(id);
-    hiddenChats.add(id);
-    try {
-      await deleteDoc(doc(db, "users", me, "contacts", id));
-      hiddenChats.delete(id);
-      removedServer++;
-    } catch {}
-  }
-  saveChatPrefs();
-  draw();
-  toast(list.length === 1 ? "تم حذف المحادثة" : `تم حذف ${list.length} محادثات`);
-};
 </script>
-
-<dialog id="peerProfileDlg" class="peer-dialog">
-  <div class="peer-dlg-head">
-    <button id="peerDlgClose" class="peer-dlg-close" type="button" aria-label="إغلاق">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-    <div class="peer-big-wrap">
-      <div id="ppAv" class="av"></div>
-      <span id="ppDot" class="online-dot" hidden></span>
-    </div>
-    <h2 id="ppName" dir="auto"></h2>
-    <div id="ppStatus" class="peer-dlg-status"></div>
-  </div>
-  <div class="peer-dlg-body">
-    <div class="peer-info-row">
-      <div>
-        <div class="peer-info-label">رقم NaserUp</div>
-        <div id="ppNum" class="peer-info-val" dir="ltr"></div>
-      </div>
-      <button id="ppCopy" class="peer-copy-btn" type="button">نسخ</button>
-    </div>
-    <div class="peer-info-row">
-      <div class="peer-info-label">الحالة</div>
-      <div id="ppStateText" class="peer-info-val"></div>
-    </div>
-    <div class="peer-info-row">
-      <div class="peer-info-label">عدد الرسائل المحمّلة</div>
-      <div id="ppMsgCount" class="peer-info-val"></div>
-    </div>
-    <button id="ppDone" class="peer-dlg-done" type="button">العودة للمحادثة</button>
-  </div>
-</dialog>
-
-
-<button id="inAppNotif" class="inapp-notif" type="button" hidden>
-  <span id="inNotifAv" class="av"></span>
-  <span class="inapp-notif-body">
-    <b id="inNotifName" dir="auto"></b>
-    <span id="inNotifText" dir="auto"></span>
-  </span>
-</button>
-
-
-<dialog id="delChatDlg" class="peer-dialog" style="width:min(88vw,320px)">
-  <div class="peer-dlg-body" style="padding:20px;gap:12px;text-align:center">
-    <h3 id="delChatTitle" style="margin:0;font-size:17px;font-weight:800">حذف المحادثة؟</h3>
-    <p style="margin:0;font-size:13.5px;color:var(--soft)">ستُزال المحادثة المحددة من قائمة محادثاتك.</p>
-    <div style="display:flex;gap:8px;margin-top:4px">
-      <button id="delChatCancel" type="button" style="flex:1;padding:11px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);font-weight:700">إلغاء</button>
-      <button id="delChatOk" type="button" style="flex:1;padding:11px;border-radius:14px;background:#ef4444;color:#fff;font-weight:700">حذف</button>
-    </div>
-  </div>
-</dialog>
-
 </body>
 </html>
