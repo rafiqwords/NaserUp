@@ -739,8 +739,27 @@ header .online-dot{
   opacity:.72;
   direction:ltr;
 }
-.msg.me .msg-foot{color:#e0ecff}
-.msg-foot svg{width:13px;height:13px;flex:none}
+.msg.me .msg-foot{color:rgba(224,236,255,.88);opacity:.95}
+.msg-foot svg{width:14px;height:14px;flex:none}
+.msg-tick{
+  display:inline-flex;
+  align-items:center;
+  line-height:1;
+}
+.msg-tick.pending svg{width:12px;height:12px;opacity:.75}
+.msg-tick.sent svg{width:14px;height:14px;color:rgba(224,236,255,.78)}
+.msg-tick.delivered svg{width:17px;height:15px;color:rgba(224,236,255,.88)}
+.msg-tick.read svg{
+  width:17px;
+  height:15px;
+  color:#53d6ff;
+  filter:drop-shadow(0 0 4px rgba(83,214,255,.55));
+  animation:tickBlue .28s cubic-bezier(.22,1.3,.36,1);
+}
+@keyframes tickBlue{
+  0%{transform:scale(.75);opacity:.6}
+  100%{transform:scale(1);opacity:1}
+}
 
 /* بطاقة الرد المقتبس داخل الرسالة */
 .quote{
@@ -1100,6 +1119,150 @@ dialog strong{font-size:17px;text-align:center}
   }
   #splash{transition:none}
 }
+
+/* ===== الملف الشخصي للطرف الآخر داخل المحادثة ===== */
+.peer-trigger{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  flex:1;
+  min-width:0;
+  padding:3px 6px;
+  margin:-3px -6px;
+  border-radius:14px;
+  text-align:right;
+  transition:background .15s ease;
+}
+.peer-trigger:active{background:rgba(255,255,255,.14)}
+.peer-dialog{
+  padding:0;
+  border:0;
+  border-radius:26px;
+  width:min(92vw,360px);
+  max-width:92vw;
+  background:var(--card);
+  color:var(--ink);
+  box-shadow:0 24px 64px rgba(4,13,43,.45);
+  overflow:hidden;
+}
+.peer-dialog::backdrop{
+  background:rgba(4,13,43,.62);
+  backdrop-filter:blur(5px);
+}
+.peer-dlg-head{
+  position:relative;
+  background:var(--header-bg);
+  color:#fff;
+  padding:26px 20px 22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:8px;
+}
+.peer-dlg-close{
+  position:absolute;
+  top:12px;
+  left:12px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  background:rgba(255,255,255,.14);
+}
+.peer-dlg-close:active{background:rgba(255,255,255,.26)}
+.peer-dlg-close svg{width:18px;height:18px}
+.peer-big-wrap{
+  position:relative;
+  width:92px;
+  height:92px;
+  margin-bottom:4px;
+}
+.peer-big-wrap .av{
+  width:92px;
+  height:92px;
+  font-size:34px;
+  border:3px solid rgba(255,255,255,.72);
+  box-shadow:0 10px 28px rgba(0,0,0,.28);
+}
+.peer-big-wrap .online-dot{
+  width:18px;
+  height:18px;
+  border-width:3px;
+  border-color:#1948cf;
+  top:4px;
+  right:4px;
+}
+@media (prefers-color-scheme:dark){
+  .peer-big-wrap .online-dot{border-color:#12224d}
+}
+.peer-dlg-head h2{
+  margin:0;
+  font-size:20px;
+  font-weight:800;
+  line-height:1.25;
+}
+.peer-dlg-status{
+  font-size:13px;
+  font-weight:600;
+  color:rgba(255,255,255,.88);
+  padding:3px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.14);
+}
+.peer-dlg-status.is-online{color:#86efac;background:rgba(34,197,94,.2)}
+.peer-dlg-status.is-typing{color:#86efac;background:rgba(34,197,94,.25)}
+.peer-dlg-body{
+  padding:16px 18px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.peer-info-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:16px;
+  background:var(--card-2);
+  border:1px solid var(--line);
+}
+.peer-info-label{
+  font-size:12.5px;
+  color:var(--soft);
+  font-weight:600;
+}
+.peer-info-val{
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--ink);
+  text-align:left;
+}
+.peer-copy-btn{
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--blue-soft);
+  color:var(--blue);
+  font-size:12.5px;
+  font-weight:700;
+  flex:none;
+}
+.peer-copy-btn:active{opacity:.75}
+.peer-dlg-done{
+  margin-top:4px;
+  width:100%;
+  padding:12px;
+  border-radius:16px;
+  background:var(--blue);
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+}
+.peer-dlg-done:active{opacity:.9}
+
 </style>
 </head>
 <body>
@@ -1200,7 +1363,7 @@ dialog strong{font-size:17px;text-align:center}
   </header>
   <div id="people"></div>
   <div class="fab-wrap">
-    <button id="add" class="btn-primary" type="button">
+    <button id="add" class="btn-primary" type="button" disabled>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
       إضافة رقم
     </button>
@@ -1212,14 +1375,16 @@ dialog strong{font-size:17px;text-align:center}
   <header class="topbar">
     <!-- الشريط العادي: الاسم والصورة يمين، وسهم الرجوع أقصى الشمال -->
     <div id="chatBar" class="bar">
-      <div class="av-wrap">
-        <div id="peerav" class="av"></div>
-        <span id="peerDot" class="online-dot" hidden></span>
-      </div>
-      <div class="peer-meta">
-        <h1 id="peer" dir="auto"></h1>
-        <small id="peernum" dir="auto"></small>
-      </div>
+      <button id="peerOpen" class="peer-trigger" type="button" aria-label="عرض الملف الشخصي">
+        <div class="av-wrap">
+          <div id="peerav" class="av"></div>
+          <span id="peerDot" class="online-dot" hidden></span>
+        </div>
+        <div class="peer-meta">
+          <h1 id="peer" dir="auto"></h1>
+          <small id="peernum" dir="auto"></small>
+        </div>
+      </button>
       <button id="back" class="icon-btn" type="button" aria-label="رجوع">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
@@ -1452,8 +1617,10 @@ let emojiMode = "chat"; // "chat" | "react"
 let pressTimer = null, pressStart = null, suppressClick = false;
 const users = {}, watched = new Set(), roomWatched = new Set();
 const unreadCounts = {}, lastMsgs = {};
+const peerMeta = {}; // لتجنب عدم دقة ساعة الموبايل مقابل السيرفر
 let lastRead = {};
-let presenceTimer = null, statusTick = null, typingStopTimer = null, isTypingSent = false;
+let presenceTimer = null, statusTick = null, typingStopTimer = null, typingRefreshTimer = null;
+let lastTypingSentAt = 0, lastRoomReadSent = {};
 
 const loadLastRead = () => {
   try { lastRead = JSON.parse(localStorage.getItem("naserup_last_read_" + me) || "{}"); }
@@ -1462,22 +1629,61 @@ const loadLastRead = () => {
 const saveLastRead = () => {
   try { localStorage.setItem("naserup_last_read_" + me, JSON.stringify(lastRead)); } catch {}
 };
-const markRoomRead = (id, tsMs = Date.now()) => {
-  if (!id) return;
-  lastRead[id] = Math.max(lastRead[id] || 0, tsMs);
-  unreadCounts[id] = 0;
-  saveLastRead();
-};
 const tsToMs = ts => ts?.toMillis ? ts.toMillis() : (typeof ts === "number" ? ts : 0);
-const isOnline = u => {
-  if (!u || u.online === false || !u.lastSeen) return false;
-  const ms = tsToMs(u.lastSeen);
-  return ms > 0 && (Date.now() - ms) < 75000;
+
+const syncPeerMeta = (id, u, isInitial = false) => {
+  if (!u) return;
+  const prev = peerMeta[id] || {
+    lastSeenMs: 0,
+    lastOnlineLocal: 0,
+    lastTypingAtMs: 0,
+    lastTypingLocal: 0
+  };
+  const lsMs = tsToMs(u.lastSeen);
+  if (u.online === true && lsMs > 0) {
+    if (lsMs !== prev.lastSeenMs) {
+      // في أول تحميل: نتحقق فقط لو كان الفارق الزمني معقول (أقل من دقيقتين)
+      if (!isInitial || Math.abs(Date.now() - lsMs) < 120000) {
+        prev.lastOnlineLocal = Date.now();
+      }
+      prev.lastSeenMs = lsMs;
+    }
+  } else if (u.online === false) {
+    prev.lastOnlineLocal = 0;
+    if (lsMs > 0) prev.lastSeenMs = lsMs;
+  }
+
+  const tpMs = tsToMs(u.typingAt);
+  if (u.typingTo === me) {
+    if (tpMs !== prev.lastTypingAtMs) {
+      if (!isInitial || Math.abs(Date.now() - tpMs) < 15000) {
+        prev.lastTypingLocal = Date.now();
+      }
+      prev.lastTypingAtMs = tpMs;
+    }
+  } else {
+    prev.lastTypingLocal = 0;
+    prev.lastTypingAtMs = tpMs;
+  }
+  peerMeta[id] = prev;
 };
-const isTypingToMe = u => {
-  if (!u || u.typingTo !== me || !u.typingAt) return false;
-  const ms = tsToMs(u.typingAt);
-  return ms > 0 && (Date.now() - ms) < 7000;
+
+const isOnline = (u, id) => {
+  if (!u || u.online !== true) return false;
+  const meta = id ? peerMeta[id] : null;
+  if (meta?.lastOnlineLocal > 0) {
+    return (Date.now() - meta.lastOnlineLocal) < 38000;
+  }
+  const ms = tsToMs(u.lastSeen);
+  return ms > 0 && Math.abs(Date.now() - ms) < 38000;
+};
+const isTypingToMe = (u, id) => {
+  if (!u || u.typingTo !== me) return false;
+  const meta = id ? peerMeta[id] : null;
+  if (meta?.lastTypingLocal > 0) {
+    return (Date.now() - meta.lastTypingLocal) < 5500;
+  }
+  return false;
 };
 const formatLastSeen = u => {
   const ms = tsToMs(u?.lastSeen);
@@ -1485,7 +1691,7 @@ const formatLastSeen = u => {
   const d = new Date(ms);
   const now = new Date();
   const diff = now - d;
-  if (diff < 60000) return "آخر ظهور الآن";
+  if (diff >= -10000 && diff < 60000) return "آخر ظهور الآن";
   const time = d.toLocaleTimeString("ar-EG", {hour:"numeric", minute:"2-digit"});
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const startOfYesterday = startOfToday - 86400000;
@@ -1503,11 +1709,74 @@ const formatRowTime = ms => {
   if (ms >= startOfYesterday) return "أمس";
   return d.toLocaleDateString("ar-EG", {day:"numeric", month:"short"});
 };
+
+const markRoomRead = (id, tsMs = Date.now()) => {
+  if (!id) return;
+  lastRead[id] = Math.max(lastRead[id] || 0, tsMs);
+  unreadCounts[id] = 0;
+  saveLastRead();
+  // إرسال وقت القراءة لـ Firestore ليصبح الصحين باللون الأزرق عند الطرف الآخر
+  const rId = [me, id].sort().join("_");
+  if (me && mine && rId && (tsMs > (lastRoomReadSent[rId] || 0) || Date.now() - (lastRoomReadSent[rId] || 0) > 1500)) {
+    lastRoomReadSent[rId] = Math.max(tsMs, Date.now());
+    updateDoc(doc(db, "users", me), {[`roomRead.${rId}`]: serverTimestamp()}).catch(() => {});
+  }
+};
+
+const updateTickStates = () => {
+  if (!room || !peerId) return;
+  const u = users[peerId] || {};
+  const peerReadMs = tsToMs(u.roomRead?.[room]);
+  const peerSeenMs = tsToMs(u.lastSeen);
+  const peerOnlineNow = isOnline(u, peerId);
+
+  document.querySelectorAll('.msg-row.me[data-id]').forEach(rowEl => {
+    const id = rowEl.dataset.id;
+    const m = msgCache.get(id);
+    if (!m || m._pending) return;
+    const tickEl = rowEl.querySelector('.msg-tick');
+    if (!tickEl) return;
+    const msgMs = tsToMs(m.at);
+    let state = "sent";
+    if (peerReadMs > 0 && msgMs > 0 && peerReadMs >= msgMs - 500) {
+      state = "read";
+    } else if (peerOnlineNow || (peerSeenMs > 0 && msgMs > 0 && peerSeenMs >= msgMs - 500)) {
+      state = "delivered";
+    }
+    if (tickEl.dataset.state !== state) {
+      tickEl.dataset.state = state;
+      tickEl.className = "msg-tick " + state;
+      tickEl.replaceChildren(makeTickSvg(state));
+    }
+  });
+};
+
+const makeTickSvg = state => {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", state === "sent" ? "0 0 24 24" : "0 0 26 24");
+  s.setAttribute("fill", "none");
+  s.setAttribute("stroke", "currentColor");
+  s.setAttribute("stroke-width", "2.4");
+  s.setAttribute("stroke-linecap", "round");
+  s.setAttribute("stroke-linejoin", "round");
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  if (state === "pending") {
+    p.setAttribute("d", "M12 8v4l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z");
+  } else if (state === "sent") {
+    p.setAttribute("d", "M19 6 8 17l-5-5");
+  } else {
+    // صحين (تم الوصول أو القراءة بالأزرق)
+    p.setAttribute("d", "M2 13l4.5 4.5L16.5 7.5M8.5 13l4.5 4.5L23.5 7.5");
+  }
+  s.append(p);
+  return s;
+};
+
 const updatePeerStatus = () => {
   if (!peerId) return;
   const u = users[peerId] || {};
-  const online = isOnline(u);
-  const typing = isTypingToMe(u);
+  const online = isOnline(u, peerId);
+  const typing = isTypingToMe(u, peerId);
   const dot = $("peerDot");
   const st = $("peernum");
   if (dot) dot.hidden = !online;
@@ -1521,27 +1790,38 @@ const updatePeerStatus = () => {
   } else {
     st.textContent = formatLastSeen(u);
   }
+  updateTickStates();
+  if ($("peerProfileDlg")?.open) fillPeerProfile();
 };
+
 const sendPresence = (online = true) => {
   if (!me || !mine) return;
   const payload = {online, lastSeen: serverTimestamp()};
   if (!online) payload.typingTo = "";
   updateDoc(doc(db, "users", me), payload).catch(() => {});
 };
+
 const sendTyping = active => {
   if (!me || !mine) return;
   if (active && !peerId) return;
-  if (active === isTypingSent && !active) return;
-  isTypingSent = active;
+  if (active) {
+    if (Date.now() - lastTypingSentAt < 1800) return;
+    lastTypingSentAt = Date.now();
+  } else {
+    lastTypingSentAt = 0;
+  }
   updateDoc(doc(db, "users", me), {
     typingTo: active ? peerId : "",
     typingAt: serverTimestamp()
   }).catch(() => {});
 };
+
 const stopTypingNow = () => {
   clearTimeout(typingStopTimer);
+  clearInterval(typingRefreshTimer);
   typingStopTimer = null;
-  if (isTypingSent) sendTyping(false);
+  typingRefreshTimer = null;
+  if (lastTypingSentAt > 0) sendTyping(false);
 };
 
 const toast = msg => {
@@ -1586,11 +1866,17 @@ onAuthStateChanged(auth, async user => {
     return;
   }
   me = user.uid;
-  setSplashState("استعادة حسابك...", 85);
+  setSplashState("جاري تسجيل الدخول...", 85);
   try {
     const snap = await getDoc(doc(db,"users",me));
-    if (snap.exists()) finishSplashAndReveal(() => start(snap.data()));
-    else finishSplashAndReveal(() => show("login"));
+    const userData = snap.exists() ? snap.data() : null;
+    if (userData?.name?.trim() && userData?.num) {
+      setSplashState("استعادة حسابك...", 95);
+      finishSplashAndReveal(() => start(userData));
+    } else {
+      setSplashState("جاري تسجيل الدخول...", 95);
+      finishSplashAndReveal(() => show("login"));
+    }
   } catch {
     setSplashState("تعذر تحميل حسابك. تأكد من الإنترنت.", splashPct, "error");
     toast("تعذر تحميل حسابك. تأكد من اتصال الإنترنت وحاول مرة أخرى.");
@@ -1611,7 +1897,7 @@ $("login").onsubmit = async e => {
       t.set(doc(db,"users",me), {num, name});
     });
     start({num, name});
-  } catch { $("err").textContent = "ما قدرنا نديك رقم. جرب تاني، أو ممكن العشرة اكتملوا."; }
+  } catch { $("err").textContent = "ما قدرنا نديك رقم. جرب تاني، أو وصل التطبيق للحد الأقصى (500)."; }
   $("join").disabled = false;
 };
 
@@ -1619,9 +1905,12 @@ const avatar = (n, u = {}) => {
   n.style.backgroundImage = u.photo?.startsWith("data:image/") ? `url("${u.photo}")` : "";
   n.textContent = n.style.backgroundImage ? "" : (u.name || "؟")[0];
 };
+const isRegistered = () => !!(me && mine && typeof mine.name === "string" && mine.name.trim().length > 0 && mine.num);
 const show = id => {
+  if ((id === "home" || id === "chat") && !isRegistered()) id = "login";
   ["login","home","chat"].forEach(v => $(v).hidden = v !== id);
   syncThemeColor(id);
+  if ($("add")) $("add").disabled = !isRegistered();
 };
 
 /* ===== الصفحة الرئيسية ===== */
@@ -1631,8 +1920,8 @@ function draw(){
   const rows = sortedIds.map(id => {
     const u = users[id];
     const unread = unreadCounts[id] || 0;
-    const typing = isTypingToMe(u);
-    const online = isOnline(u);
+    const typing = isTypingToMe(u, id);
+    const online = isOnline(u, id);
     const lm = lastMsgs[id];
 
     const row = el("button", "row" + (unread > 0 ? " has-unread" : ""));
@@ -1703,6 +1992,11 @@ function watchRoomUnread(id){
 }
 
 function start(data){
+  if (!data?.name?.trim() || !data?.num) {
+    mine = null;
+    show("login");
+    return;
+  }
   mine = data;
   loadLastRead();
   show("home");
@@ -1713,25 +2007,29 @@ function start(data){
   clearInterval(presenceTimer);
   presenceTimer = setInterval(() => {
     if (document.visibilityState === "visible") sendPresence(true);
-  }, 25000);
+  }, 15000);
   clearInterval(statusTick);
   statusTick = setInterval(() => {
     draw();
     updatePeerStatus();
-  }, 15000);
+  }, 5000);
+  const goOffline = () => {
+    stopTypingNow();
+    sendPresence(false);
+  };
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       sendPresence(true);
       if (peerId) markRoomRead(peerId, lastMsgs[peerId]?.ms || Date.now());
     } else {
-      stopTypingNow();
-      sendPresence(false);
+      goOffline();
     }
   });
-  addEventListener("pagehide", () => {
-    stopTypingNow();
-    sendPresence(false);
+  addEventListener("focus", () => {
+    if (document.visibilityState === "visible") sendPresence(true);
   });
+  addEventListener("pagehide", goOffline);
+  addEventListener("beforeunload", goOffline);
 
   draw();
   onSnapshot(collection(db,"users",me,"contacts"), snap => {
@@ -1739,8 +2037,12 @@ function start(data){
     for (const id of ids) {
       if (!watched.has(id)) {
         watched.add(id);
+        let firstSnap = true;
         onSnapshot(doc(db,"users",id), d => {
-          users[id] = d.data();
+          const data = d.data();
+          users[id] = data;
+          syncPeerMeta(id, data, firstSnap);
+          firstSnap = false;
           draw();
           if (peerId === id) updatePeerStatus();
         });
@@ -1775,9 +2077,23 @@ $("profile").onclose = async () => {
   } catch { toast("ما اتحفظ. راجع قواعد Firestore"); }
 };
 
-$("add").onclick = () => { $("friend").value = ""; $("dlg").returnValue = ""; $("dlg").showModal(); };
+$("add").onclick = () => {
+  if (!isRegistered()) {
+    toast("سجّل اسمك أولاً قبل إضافة أي رقم");
+    show("login");
+    return;
+  }
+  $("friend").value = "";
+  $("dlg").returnValue = "";
+  $("dlg").showModal();
+};
 $("dlg").onclose = async () => {
   if ($("dlg").returnValue !== "ok") return;
+  if (!isRegistered()) {
+    toast("سجّل اسمك أولاً قبل إضافة أي رقم");
+    show("login");
+    return;
+  }
   const num = $("friend").value.trim();
   try {
     const id = (await getDoc(doc(db,"numbers",num))).data().uid;
@@ -2107,11 +2423,23 @@ function openRoom(id){
       const time = date.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
       foot.append(el("span","",time));
       if (isMine) {
+        m._pending = d.metadata.hasPendingWrites;
+        const peerObj = users[peerId] || {};
+        const msgMs = tsToMs(m.at);
+        const peerReadMs = tsToMs(peerObj.roomRead?.[room]);
+        const peerSeenMs = tsToMs(peerObj.lastSeen);
+        let tickState = "sent";
         if (d.metadata.hasPendingWrites) {
-          foot.append(svgEl("M12 8v4l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"));
-        } else {
-          foot.append(svgEl("M18 6 7 17l-5-5"));
+          tickState = "pending";
+        } else if (peerReadMs > 0 && msgMs > 0 && peerReadMs >= msgMs - 500) {
+          tickState = "read";
+        } else if (isOnline(peerObj, peerId) || (peerSeenMs > 0 && msgMs > 0 && peerSeenMs >= msgMs - 500)) {
+          tickState = "delivered";
         }
+        const tick = el("span", "msg-tick " + tickState);
+        tick.dataset.state = tickState;
+        tick.append(makeTickSvg(tickState));
+        foot.append(tick);
       }
       bubble.append(foot);
       const swipeIco = el("span", "swipe-ico");
@@ -2296,8 +2624,13 @@ $("text").addEventListener("input", () => {
   if (!room || !peerId) return;
   if ($("text").value.trim()) {
     sendTyping(true);
+    if (!typingRefreshTimer) {
+      typingRefreshTimer = setInterval(() => {
+        if ($("text").value.trim() && room && peerId) sendTyping(true);
+      }, 2400);
+    }
     clearTimeout(typingStopTimer);
-    typingStopTimer = setTimeout(() => sendTyping(false), 3200);
+    typingStopTimer = setTimeout(() => stopTypingNow(), 2200);
   } else {
     stopTypingNow();
   }
@@ -2317,7 +2650,83 @@ document.addEventListener("keydown", e => {
     else if (selectedIds.size) clearSelection();
   }
 });
+
+/* ===== عرض الملف الشخصي للطرف الآخر داخل المحادثة ===== */
+const fillPeerProfile = () => {
+  if (!peerId) return;
+  const u = users[peerId] || {};
+  const online = isOnline(u, peerId);
+  const typing = isTypingToMe(u, peerId);
+  avatar($("ppAv"), u);
+  $("ppDot").hidden = !online;
+  $("ppName").textContent = u.name || "بدون اسم";
+  $("ppNum").textContent = u.num || "—";
+  const st = $("ppStatus");
+  st.classList.remove("is-online", "is-typing");
+  let stateText = "";
+  if (typing) {
+    stateText = "يكتب الآن...";
+    st.classList.add("is-typing");
+  } else if (online) {
+    stateText = "متصل الآن";
+    st.classList.add("is-online");
+  } else {
+    stateText = formatLastSeen(u) || "غير متصل";
+  }
+  st.textContent = stateText;
+  $("ppStateText").textContent = stateText;
+  $("ppMsgCount").textContent = `${msgCache.size} رسالة`;
+};
+$("peerOpen").onclick = () => {
+  if (!peerId) return;
+  fillPeerProfile();
+  $("peerProfileDlg").showModal();
+};
+$("peerDlgClose").onclick = () => $("peerProfileDlg").close();
+$("ppDone").onclick = () => $("peerProfileDlg").close();
+$("peerProfileDlg").addEventListener("click", e => {
+  if (e.target === $("peerProfileDlg")) $("peerProfileDlg").close();
+});
+$("ppCopy").onclick = () => {
+  const num = users[peerId]?.num;
+  if (!num) return;
+  navigator.clipboard?.writeText(num)
+    .then(() => toast("تم نسخ الرقم ✅"))
+    .catch(() => toast("ما قدرنا ننسخ الرقم"));
+};
 </script>
+
+<dialog id="peerProfileDlg" class="peer-dialog">
+  <div class="peer-dlg-head">
+    <button id="peerDlgClose" class="peer-dlg-close" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="peer-big-wrap">
+      <div id="ppAv" class="av"></div>
+      <span id="ppDot" class="online-dot" hidden></span>
+    </div>
+    <h2 id="ppName" dir="auto"></h2>
+    <div id="ppStatus" class="peer-dlg-status"></div>
+  </div>
+  <div class="peer-dlg-body">
+    <div class="peer-info-row">
+      <div>
+        <div class="peer-info-label">رقم NaserUp</div>
+        <div id="ppNum" class="peer-info-val" dir="ltr"></div>
+      </div>
+      <button id="ppCopy" class="peer-copy-btn" type="button">نسخ</button>
+    </div>
+    <div class="peer-info-row">
+      <div class="peer-info-label">الحالة</div>
+      <div id="ppStateText" class="peer-info-val"></div>
+    </div>
+    <div class="peer-info-row">
+      <div class="peer-info-label">عدد الرسائل المحمّلة</div>
+      <div id="ppMsgCount" class="peer-info-val"></div>
+    </div>
+    <button id="ppDone" class="peer-dlg-done" type="button">العودة للمحادثة</button>
+  </div>
+</dialog>
+
 </body>
 </html>
-```
