@@ -1,16 +1,23 @@
 {
-  "appId": "app.web.naserup",
+  "appId": "com.naserup.webview",
   "appName": "NaserUp",
   "webDir": "www",
   "bundledWebRuntime": false,
-  "backgroundColor": "#1f59eb",
   "server": {
     "url": "https://rafiqwords.github.io/NaserUp/www/",
-    "cleartext": false
+    "cleartext": false,
+    "allowNavigation": [
+      "rafiqwords.github.io",
+      "*.firebaseapp.com",
+      "*.googleapis.com",
+      "*.gstatic.com",
+      "api.cloudinary.com",
+      "res.cloudinary.com"
+    ]
   },
   "android": {
     "allowMixedContent": false,
     "captureInput": true,
-    "backgroundColor": "#1f59eb"
+    "webContentsDebuggingEnabled": false
   }
 }
