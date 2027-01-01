@@ -1349,6 +1349,21 @@ jobs:
           print(f"Stamped APK_BUILD_NUMBER={build_num} in {found}")
           PYEOF
 
+      - name: Add Firebase Messaging to app module
+        run: |
+          python3 - << 'PYEOF'
+          import os, re
+          version = "23.3.1"
+          plugin = "node_modules/@capacitor/push-notifications/android/build.gradle"
+          if os.path.exists(plugin):
+              m = re.search(r"firebaseMessagingVersion\s*:\s*['\"]([\d.]+)['\"]", open(plugin, encoding="utf-8").read())
+              if m:
+                  version = m.group(1)
+          with open("android/app/build.gradle", "a", encoding="utf-8") as f:
+              f.write("\ndependencies {\n    implementation 'com.google.firebase:firebase-messaging:%s'\n}\n" % version)
+          print("Added firebase-messaging", version)
+          PYEOF
+
       - name: Build Debug APK
         working-directory: android
         env:
